@@ -24,6 +24,9 @@ type WorshipJournalEntry = {
     passage?: WorshipPassageVerse[];
     aiStudy?: string | null;
     status: string;
+    progressPercent?: number;
+    progressStep?: string | null;
+    progressMessage?: string | null;
     error?: string | null;
 };
 
@@ -89,12 +92,12 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
     useEffect(() => {
         setJournalEntries(entries);
 
-        if (preload.isOpen && entries.length > 0) {
+        if (preload.isOpen && trackedEntryId === null && entries.length > 0) {
             const newestEntry = entries[0];
             setTrackedEntryId(newestEntry.id);
             setPreloadProgress(62, 'Culto registrado', 'O card foi criado. Agora estamos acompanhando a geracao do estudo.');
         }
-    }, [entries]);
+    }, [entries, preload.isOpen, trackedEntryId]);
 
     useEffect(() => {
         if (!preload.isOpen || !trackedEntry) {
@@ -102,7 +105,7 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
         }
 
         if (trackedEntry.status === 'completed' && trackedEntry.aiStudy) {
-            setPreloadProgress(100, 'Estudo pronto', 'Resumo recebido e Diario de Cultos atualizado.');
+            setPreloadProgress(100, 'Estudo pronto', trackedEntry.progressMessage ?? 'Resumo recebido e Diario de Cultos atualizado.', true);
             const closeTimer = window.setTimeout(() => {
                 setPreload((current) => ({ ...current, isOpen: false }));
                 setTrackedEntryId(null);
@@ -112,7 +115,7 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
         }
 
         if (trackedEntry.status === 'failed') {
-            setPreloadProgress(100, 'Nao foi possivel concluir', trackedEntry.error ?? 'O agente retornou uma falha. Revise o card do culto.');
+            setPreloadProgress(100, 'Nao foi possivel concluir', trackedEntry.error ?? trackedEntry.progressMessage ?? 'O agente retornou uma falha. Revise o card do culto.', true);
             const closeTimer = window.setTimeout(() => {
                 setPreload((current) => ({ ...current, isOpen: false }));
                 setTrackedEntryId(null);
@@ -122,11 +125,21 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
         }
 
         if (trackedEntry.status === 'running') {
-            setPreloadProgress(82, 'Gerando resumo inteligente', 'O agente esta montando resumo, contexto, aplicacoes e pontos de revisao.');
+            setPreloadProgress(
+                trackedEntry.progressPercent ?? 45,
+                progressTitle(trackedEntry),
+                trackedEntry.progressMessage ?? 'O agente esta montando resumo, contexto, aplicacoes e pontos de revisao.',
+                true,
+            );
         }
 
         if (trackedEntry.status === 'queued') {
-            setPreloadProgress(70, 'Aguardando agente IA', 'O culto entrou na fila. Estamos verificando automaticamente o resultado.');
+            setPreloadProgress(
+                trackedEntry.progressPercent ?? 10,
+                progressTitle(trackedEntry),
+                trackedEntry.progressMessage ?? 'O culto entrou na fila. Estamos verificando automaticamente o resultado.',
+                true,
+            );
         }
     }, [preload.isOpen, trackedEntry]);
 
@@ -186,9 +199,9 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
         return () => window.clearTimeout(timer);
     }, [journalEntries]);
 
-    function setPreloadProgress(percent: number, message: string, detail: string) {
+    function setPreloadProgress(percent: number, message: string, detail: string, force = false) {
         setPreload((current) => {
-            if (percent < current.percent) {
+            if (!force && percent < current.percent) {
                 return current;
             }
 
@@ -206,9 +219,32 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
         event.preventDefault();
 
         if (editingEntryId) {
+            setTrackedEntryId(editingEntryId);
+            setPreload({
+                isOpen: true,
+                percent: 8,
+                message: 'Salvando alteracoes',
+                detail: 'Atualizando o registro e preparando nova leitura do agente quando necessario.',
+            });
+
             form.patch(`/diario-cultos/${editingEntryId}`, {
                 preserveScroll: true,
-                onSuccess: () => cancelEdit(),
+                preserveState: false,
+                onStart: () => setPreloadProgress(18, 'Salvando alteracoes', 'Enviando a atualizacao para o Diario de Cultos.'),
+                onSuccess: () => {
+                    setPreloadProgress(58, 'Registro atualizado', 'O agente IA foi acionado. Vamos acompanhar a geracao automaticamente.');
+                    cancelEdit();
+                },
+                onError: () => {
+                    setPreload({
+                        isOpen: true,
+                        percent: 100,
+                        message: 'Revise o formulario',
+                        detail: 'Algum campo precisa de ajuste antes de atualizar o culto.',
+                    });
+                    window.setTimeout(() => setPreload((current) => ({ ...current, isOpen: false })), 1400);
+                },
+                onFinish: () => setPreloadProgress(50, 'Processando retorno', 'Atualizando o Diario de Cultos sem exigir refresh manual.'),
             });
 
             return;
@@ -549,7 +585,8 @@ function WorshipEntryCard({
             ) : (
                 <div className="worship-loading">
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    O agente esta interpretando esta mensagem.
+                    {entry.progressMessage ?? 'O agente esta interpretando esta mensagem.'}
+                    {typeof entry.progressPercent === 'number' && <strong>{entry.progressPercent}%</strong>}
                 </div>
             )}
         </article>
@@ -565,4 +602,28 @@ function StatusBadge({ status }: { status: string }) {
     }[status] ?? status;
 
     return <span className={`worship-status ${status}`}>{label}</span>;
+}
+
+function progressTitle(entry: WorshipJournalEntry) {
+    if (entry.status === 'queued') {
+        return 'Aguardando agente IA';
+    }
+
+    if (entry.progressStep === 'localizando-passagem') {
+        return 'Preparando a passagem';
+    }
+
+    if (entry.progressStep === 'preparando-contexto') {
+        return 'Organizando contexto';
+    }
+
+    if (entry.progressStep === 'consultando-ia') {
+        return 'Gerando resumo inteligente';
+    }
+
+    if (entry.progressStep === 'salvando-estudo') {
+        return 'Atualizando o diario';
+    }
+
+    return 'Gerando estudo com IA';
 }

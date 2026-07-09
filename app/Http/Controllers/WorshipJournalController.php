@@ -56,6 +56,9 @@ class WorshipJournalController extends Controller
             'preacher_name' => $validated['preacher_name'] ?? null,
             'personal_notes' => $validated['personal_notes'] ?? null,
             'status' => 'queued',
+            'progress_percent' => 8,
+            'progress_step' => 'registro-salvo',
+            'progress_message' => 'Culto registrado. Preparando envio para o agente IA.',
         ]);
 
         GenerateWorshipJournalStudy::dispatch($entry->id);
@@ -101,6 +104,9 @@ class WorshipJournalController extends Controller
                 'passage' => null,
                 'ai_study' => null,
                 'status' => 'queued',
+                'progress_percent' => 8,
+                'progress_step' => 'registro-atualizado',
+                'progress_message' => 'Registro atualizado. Preparando nova analise do agente IA.',
                 'error' => null,
                 'generated_at' => null,
             ]);

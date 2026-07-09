@@ -105,4 +105,29 @@ describe('WorshipJournal', () => {
         expect(window.confirm).toHaveBeenCalledWith('Excluir o registro "Socorro de Deus" do Diario de Cultos?');
         expect(deleteRoute).toHaveBeenCalledWith('/diario-cultos/1', expect.objectContaining({ preserveScroll: true }));
     });
+
+    it('exibe progresso real enviado pelo backend enquanto o estudo esta em processamento', () => {
+        render(
+            <WorshipJournal
+                stats={{ verses: 31098 }}
+                settings={{ theme: 'light' }}
+                entries={[
+                    {
+                        id: 2,
+                        worshipDate: '2026-06-21',
+                        formattedDate: '21/06/2026',
+                        passageReference: 'Joao 3:16',
+                        title: 'Amor de Deus',
+                        status: 'running',
+                        progressPercent: 72,
+                        progressStep: 'consultando-ia',
+                        progressMessage: 'Enviando o conteudo para o agente IA gerar o estudo pastoral.',
+                    },
+                ]}
+            />,
+        );
+
+        expect(screen.getByText('Enviando o conteudo para o agente IA gerar o estudo pastoral.')).toBeInTheDocument();
+        expect(screen.getByText('72%')).toBeInTheDocument();
+    });
 });

@@ -641,6 +641,12 @@
         font-weight: 700;
     }
 
+    .worship-loading strong {
+        margin-left: auto;
+        color: #5d3b13;
+        font-size: 0.8rem;
+    }
+
     .worship-error {
         background: rgba(163, 59, 43, 0.1);
         color: #a33b2b;

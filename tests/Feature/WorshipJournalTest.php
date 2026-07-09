@@ -45,7 +45,9 @@ class WorshipJournalTest extends TestCase
                 ->component('WorshipJournal')
                 ->has('entries', 1)
                 ->where('entries.0.passageReference', 'Salmos 44:26')
-                ->where('entries.0.title', 'Levanta-te em nosso auxilio'));
+                ->where('entries.0.title', 'Levanta-te em nosso auxilio')
+                ->where('entries.0.progressPercent', 100)
+                ->where('entries.0.progressStep', 'concluido'));
     }
 
     public function test_user_can_store_worship_journal_entry_and_queue_study_generation(): void
@@ -69,6 +71,8 @@ class WorshipJournalTest extends TestCase
         $this->assertSame($this->user->id, $entry->user_id);
         $this->assertSame('Salmos 44:26', $entry->passage_reference);
         $this->assertSame('queued', $entry->status);
+        $this->assertSame(8, $entry->progress_percent);
+        $this->assertSame('registro-salvo', $entry->progress_step);
 
         Bus::assertDispatched(GenerateWorshipJournalStudy::class);
     }
@@ -102,6 +106,8 @@ class WorshipJournalTest extends TestCase
         $entry->refresh();
 
         $this->assertSame('completed', $entry->status);
+        $this->assertSame(100, $entry->progress_percent);
+        $this->assertSame('concluido', $entry->progress_step);
         $this->assertSame('Resumo do culto gerado pela IA.', $entry->ai_study);
         $this->assertSame('Joao 3:16', $entry->passage[0]['reference']);
         $this->assertNotNull($entry->generated_at);
@@ -174,6 +180,8 @@ class WorshipJournalTest extends TestCase
         $this->assertSame('Salmos 44:26', $entry->passage_reference);
         $this->assertSame('Mensagem atualizada', $entry->title);
         $this->assertSame('queued', $entry->status);
+        $this->assertSame(8, $entry->progress_percent);
+        $this->assertSame('registro-atualizado', $entry->progress_step);
         $this->assertNull($entry->ai_study);
         $this->assertNull($entry->passage);
         $this->assertNull($entry->generated_at);
