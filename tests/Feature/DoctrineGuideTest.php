@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -60,5 +61,48 @@ class DoctrineGuideTest extends TestCase
             ->getJson('/doutrinas-costumes/perguntar?denomination=congregacao-crista&question=estacionamento')
             ->assertOk()
             ->assertJsonPath('answer.question', null);
+    }
+
+    public function test_user_can_generate_ai_answer_from_curated_doctrine_context(): void
+    {
+        config([
+            'openai.api_key' => 'test-key',
+            'openai.base_url' => 'https://api.openai.com/v1',
+            'openai.model' => 'gpt-4.1-mini',
+        ]);
+        Http::fake([
+            'https://api.openai.com/v1/responses' => Http::response([
+                'output_text' => 'Use o costume como orientação de reverência, sem tratá-lo como mandamento universal.',
+            ]),
+        ]);
+
+        $user = User::factory()->create();
+
+        $this
+            ->actingAs($user)
+            ->postJson('/doutrinas-costumes/ia', [
+                'denomination' => 'congregacao-crista',
+                'question' => 'por que preciso fazer a barba?',
+            ])
+            ->assertOk()
+            ->assertJsonPath('answer.text', 'Use o costume como orientação de reverência, sem tratá-lo como mandamento universal.')
+            ->assertJsonPath('answer.matchedQuestion.question', 'Por que alguns orientam homens a fazer a barba?')
+            ->assertJsonPath('answer.sources.1.label', 'Curadoria denominacional');
+    }
+
+    public function test_doctrine_ai_answer_requires_openai_key(): void
+    {
+        config(['openai.api_key' => null]);
+
+        $user = User::factory()->create();
+
+        $this
+            ->actingAs($user)
+            ->postJson('/doutrinas-costumes/ia', [
+                'denomination' => 'congregacao-crista',
+                'question' => 'por que preciso fazer a barba?',
+            ])
+            ->assertStatus(422)
+            ->assertJsonPath('message', 'OPENAI_API_KEY ainda não está configurada.');
     }
 }

@@ -8,6 +8,7 @@ use App\Http\Controllers\Bible\CompleteReadingPlanDayController;
 use App\Http\Controllers\Bible\SearchController;
 use App\Http\Controllers\Bible\StoreStudyNoteController;
 use App\Http\Controllers\Bible\ToggleVerseFavoriteController;
+use App\Http\Controllers\DoctrineAiAnswerController;
 use App\Http\Controllers\DoctrineGuideController;
 use App\Http\Controllers\DoctrineQuestionController;
 use App\Http\Controllers\SettingsController;
@@ -47,6 +48,7 @@ Route::middleware('auth')->group(function (): void {
 
     Route::get('/doutrinas-costumes', DoctrineGuideController::class)->name('doctrine-guide.index');
     Route::get('/doutrinas-costumes/perguntar', DoctrineQuestionController::class)->name('doctrine-guide.ask');
+    Route::post('/doutrinas-costumes/ia', DoctrineAiAnswerController::class)->name('doctrine-guide.ai');
 
     Route::get('/buscar', [SearchController::class, '__invoke'])
         ->name('bible.search');

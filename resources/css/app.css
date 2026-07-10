@@ -960,6 +960,17 @@
         padding: 1.25rem;
     }
 
+    .doctrine-side-stack {
+        position: sticky;
+        top: 1rem;
+        display: grid;
+        gap: 1rem;
+    }
+
+    .doctrine-side-stack .doctrine-answer-panel {
+        position: static;
+    }
+
     .doctrine-answer-panel.is-empty {
         place-items: center;
         min-height: 18rem;
@@ -1050,6 +1061,80 @@
     .doctrine-editorial li small {
         color: #607452;
         font-size: 0.76rem;
+    }
+
+    .doctrine-ai-insight {
+        display: grid;
+        gap: 0.9rem;
+        border: 1px solid rgba(53, 99, 60, 0.18);
+        border-radius: 0.55rem;
+        background: rgba(239, 248, 234, 0.78);
+        box-shadow: 0 20px 45px rgba(45, 76, 39, 0.08);
+        padding: 1rem;
+    }
+
+    .doctrine-ai-insight header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.8rem;
+    }
+
+    .doctrine-ai-insight header span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: #35633c;
+        font-size: 0.76rem;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .doctrine-ai-insight button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-height: 2.35rem;
+        border: 0;
+        border-radius: 0.45rem;
+        background: #35633c;
+        color: #f8fff2;
+        padding: 0 0.85rem;
+        font-size: 0.78rem;
+        font-weight: 900;
+        cursor: pointer;
+    }
+
+    .doctrine-ai-insight button:disabled {
+        cursor: not-allowed;
+        opacity: 0.62;
+    }
+
+    .doctrine-ai-placeholder,
+    .doctrine-ai-answer p,
+    .doctrine-ai-answer small {
+        margin: 0;
+        color: #4f6a40;
+        line-height: 1.6;
+    }
+
+    .doctrine-ai-answer {
+        display: grid;
+        gap: 0.7rem;
+    }
+
+    .doctrine-ai-answer small {
+        font-weight: 900;
+    }
+
+    .doctrine-ai-error {
+        margin: 0;
+        border-radius: 0.45rem;
+        background: rgba(163, 59, 43, 0.1);
+        color: #a33b2b;
+        padding: 0.7rem 0.85rem;
+        font-weight: 800;
     }
 
     .bible-shell {
@@ -1214,7 +1299,8 @@
     .settings-shell.theme-night .doctrine-overview,
     .settings-shell.theme-night .doctrine-ask-box,
     .settings-shell.theme-night .doctrine-topic-card,
-    .settings-shell.theme-night .doctrine-answer-panel {
+    .settings-shell.theme-night .doctrine-answer-panel,
+    .settings-shell.theme-night .doctrine-ai-insight {
         border-color: rgba(221, 192, 139, 0.16);
         background: rgba(29, 37, 33, 0.9);
         color: #ead8b6;
@@ -1242,6 +1328,9 @@
     .settings-shell.theme-night .doctrine-answer-panel small,
     .settings-shell.theme-night .doctrine-editorial p,
     .settings-shell.theme-night .doctrine-editorial li small,
+    .settings-shell.theme-night .doctrine-ai-placeholder,
+    .settings-shell.theme-night .doctrine-ai-answer p,
+    .settings-shell.theme-night .doctrine-ai-answer small,
     .settings-shell.theme-night .doctrine-denominations small {
         color: #b8aa91;
     }
@@ -2144,6 +2233,7 @@
             grid-template-columns: 1fr;
         }
 
+        .doctrine-side-stack,
         .doctrine-answer-panel {
             position: static;
         }
@@ -2307,8 +2397,18 @@
         .doctrine-overview,
         .doctrine-topic-card,
         .doctrine-ask-box,
+        .doctrine-ai-insight,
         .doctrine-answer-panel {
             padding: 1rem;
+        }
+
+        .doctrine-ai-insight header {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .doctrine-ai-insight button {
+            width: 100%;
         }
 
         .doctrine-ask-box form {

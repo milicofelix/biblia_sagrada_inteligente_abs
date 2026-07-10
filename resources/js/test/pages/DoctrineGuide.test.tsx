@@ -18,6 +18,10 @@ vi.mock('@inertiajs/react', () => ({
     }),
 }));
 
+beforeAll(() => {
+    document.head.innerHTML = '<meta name="csrf-token" content="csrf-test-token">';
+});
+
 const denominations = [
     {
         slug: 'congregacao-crista',
@@ -163,5 +167,39 @@ describe('DoctrineGuide', () => {
             expect.objectContaining({ headers: { Accept: 'application/json' } }),
         );
         expect(await screen.findByText('O terno costuma expressar sobriedade e respeito no culto.')).toBeInTheDocument();
+    });
+
+    it('gera explicação com IA usando a base curada selecionada', async () => {
+        const user = userEvent.setup();
+        const fetchMock = vi.spyOn(window, 'fetch').mockResolvedValue({
+            ok: true,
+            json: async () => ({
+                answer: {
+                    text: 'Esta prática deve ser entendida como costume local e expressão de reverência.',
+                    confidence: 84,
+                },
+            }),
+        } as Response);
+
+        render(
+            <DoctrineGuide
+                stats={{ verses: 31098 }}
+                settings={{ theme: 'light' }}
+                denominations={denominations}
+                featuredQuestions={[denominations[0].topics[0].questions[0]]}
+            />,
+        );
+
+        await user.click(screen.getByRole('button', { name: 'Gerar explicação' }));
+
+        expect(fetchMock).toHaveBeenCalledWith(
+            '/doutrinas-costumes/ia',
+            expect.objectContaining({
+                method: 'POST',
+                headers: expect.objectContaining({ 'X-CSRF-TOKEN': 'csrf-test-token' }),
+            }),
+        );
+        expect(await screen.findByText('Esta prática deve ser entendida como costume local e expressão de reverência.')).toBeInTheDocument();
+        expect(screen.getByText('Confiança da correspondência curada: 84%')).toBeInTheDocument();
     });
 });

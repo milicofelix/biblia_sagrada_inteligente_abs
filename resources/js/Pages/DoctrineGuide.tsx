@@ -7,6 +7,8 @@ import { DenominationSelector } from '../Components/Doctrine/DenominationSelecto
 import { DoctrineAskBox } from '../Components/Doctrine/DoctrineAskBox';
 import type { DoctrineAskResult } from '../Components/Doctrine/DoctrineAskBox';
 import { DoctrineAnswerPanel } from '../Components/Doctrine/DoctrineAnswerPanel';
+import { DoctrineAiInsight } from '../Components/Doctrine/DoctrineAiInsight';
+import type { DoctrineAiAnswer } from '../Components/Doctrine/DoctrineAiInsight';
 import { DoctrineTopicList } from '../Components/Doctrine/DoctrineTopicList';
 import type { DenominationGuide, DoctrineQuestion } from '../Components/Doctrine/types';
 import type { AuthUser, DashboardSettings, DashboardStats } from '../types/dashboard';
@@ -32,6 +34,9 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
     const [askResult, setAskResult] = useState<DoctrineAskResult | null>(null);
     const [askError, setAskError] = useState<string | null>(null);
     const [askProcessing, setAskProcessing] = useState(false);
+    const [aiAnswer, setAiAnswer] = useState<DoctrineAiAnswer | null>(null);
+    const [aiError, setAiError] = useState<string | null>(null);
+    const [aiProcessing, setAiProcessing] = useState(false);
     const [selectedQuestion, setSelectedQuestion] = useState<DoctrineQuestion | null>(featuredQuestions[0] ?? null);
 
     const filteredTopics = useMemo(() => {
@@ -87,6 +92,8 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
         setAskValue('');
         setAskResult(null);
         setAskError(null);
+        setAiAnswer(null);
+        setAiError(null);
     }
 
     async function askDoctrineQuestion() {
@@ -117,11 +124,51 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
             if (result.question) {
                 setSelectedQuestion(result.question);
                 setQuery('');
+                setAiAnswer(null);
+                setAiError(null);
             }
         } catch (error) {
             setAskError(error instanceof Error ? error.message : 'Não foi possível consultar o guia agora.');
         } finally {
             setAskProcessing(false);
+        }
+    }
+
+    async function generateAiInsight() {
+        if (!selectedDenomination || !selectedQuestion) {
+            return;
+        }
+
+        setAiProcessing(true);
+        setAiError(null);
+
+        try {
+            const response = await fetch('/doutrinas-costumes/ia', {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '',
+                },
+                body: JSON.stringify({
+                    denomination: selectedDenomination.slug,
+                    question: askValue.trim() || selectedQuestion.question,
+                }),
+            });
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message ?? 'Não foi possível gerar a explicação com IA agora.');
+            }
+
+            setAiAnswer({
+                text: data.answer.text,
+                confidence: data.answer.confidence,
+            });
+        } catch (error) {
+            setAiError(error instanceof Error ? error.message : 'Não foi possível gerar a explicação com IA agora.');
+        } finally {
+            setAiProcessing(false);
         }
     }
 
@@ -185,6 +232,8 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
                             setSelectedQuestion(question);
                             setAskResult(null);
                             setQuery('');
+                            setAiAnswer(null);
+                            setAiError(null);
                         }}
                     />
 
@@ -192,9 +241,22 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
                         <DoctrineTopicList
                             topics={filteredTopics}
                             selectedQuestion={selectedQuestion}
-                            onSelectQuestion={setSelectedQuestion}
+                            onSelectQuestion={(question) => {
+                                setSelectedQuestion(question);
+                                setAiAnswer(null);
+                                setAiError(null);
+                            }}
                         />
-                        <DoctrineAnswerPanel question={selectedQuestion} />
+                        <div className="doctrine-side-stack">
+                            <DoctrineAnswerPanel question={selectedQuestion} />
+                            <DoctrineAiInsight
+                                answer={aiAnswer}
+                                error={aiError}
+                                processing={aiProcessing}
+                                disabled={!selectedQuestion}
+                                onGenerate={generateAiInsight}
+                            />
+                        </div>
                     </section>
                 </section>
             </main>
