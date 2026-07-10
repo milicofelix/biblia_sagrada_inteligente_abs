@@ -304,6 +304,7 @@ export default function Dashboard({
             },
             'Planos de Leitura': () => scrollToPanel('reading-plan-card'),
             'Diario de Cultos': () => window.location.assign('/diario-cultos'),
+            'Doutrinas e Costumes': () => window.location.assign('/doutrinas-costumes'),
             Favoritos: () => scrollToPanel('favorites-card'),
             Anotacoes: () => scrollToPanel('notes-card'),
             Historico: () => scrollToPanel('history-card'),

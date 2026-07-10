@@ -8,6 +8,7 @@ use App\Http\Controllers\Bible\CompleteReadingPlanDayController;
 use App\Http\Controllers\Bible\SearchController;
 use App\Http\Controllers\Bible\StoreStudyNoteController;
 use App\Http\Controllers\Bible\ToggleVerseFavoriteController;
+use App\Http\Controllers\DoctrineGuideController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\WorshipJournalController;
 use App\Services\UserSettingsResolver;
@@ -42,6 +43,8 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/diario-cultos/{entry}', [WorshipJournalController::class, 'show'])->name('worship-journal.show');
     Route::patch('/diario-cultos/{entry}', [WorshipJournalController::class, 'update'])->name('worship-journal.update');
     Route::delete('/diario-cultos/{entry}', [WorshipJournalController::class, 'destroy'])->name('worship-journal.destroy');
+
+    Route::get('/doutrinas-costumes', DoctrineGuideController::class)->name('doctrine-guide.index');
 
     Route::get('/buscar', [SearchController::class, '__invoke'])
         ->name('bible.search');

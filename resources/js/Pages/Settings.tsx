@@ -54,6 +54,12 @@ export default function Settings({ stats, settings, translations }: SettingsProp
             return;
         }
 
+        if (label === 'Doutrinas e Costumes') {
+            router.get('/doutrinas-costumes');
+
+            return;
+        }
+
         router.get('/');
     }
 

@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, Church, Clock3, Home, Library, PenLine, Settings, Star } from 'lucide-react';
+import { BookOpen, CalendarDays, Church, Clock3, Home, Landmark, Library, PenLine, Settings, Star } from 'lucide-react';
 
 import type { DashboardStats, NavigationItem } from '../../types/dashboard';
 
@@ -8,6 +8,7 @@ const navigationItems: NavigationItem[] = [
     { label: 'Estudos', icon: Library },
     { label: 'Planos de Leitura', icon: CalendarDays },
     { label: 'Diario de Cultos', icon: Church },
+    { label: 'Doutrinas e Costumes', icon: Landmark },
     { label: 'Favoritos', icon: Star },
     { label: 'Anotacoes', icon: PenLine },
     { label: 'Historico', icon: Clock3 },

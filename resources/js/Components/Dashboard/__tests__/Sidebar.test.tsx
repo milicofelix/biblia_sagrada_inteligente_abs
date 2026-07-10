@@ -12,6 +12,7 @@ describe('DashboardSidebar', () => {
         expect(screen.getByText('INTELIGENTE')).toBeInTheDocument();
         expect(screen.getByRole('navigation', { name: 'Principal' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Biblia/i })).toHaveClass('active');
+        expect(screen.getByRole('button', { name: /Doutrinas e Costumes/i })).toBeEnabled();
         expect(screen.getByText('31098 versiculos indexados')).toBeInTheDocument();
     });
 

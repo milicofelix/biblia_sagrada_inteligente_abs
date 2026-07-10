@@ -328,6 +328,12 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
             return;
         }
 
+        if (label === 'Doutrinas e Costumes') {
+            router.get('/doutrinas-costumes');
+
+            return;
+        }
+
         router.get('/');
     }
 
