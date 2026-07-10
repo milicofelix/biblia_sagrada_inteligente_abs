@@ -23,7 +23,9 @@ const denominations = [
         slug: 'congregacao-crista',
         name: 'Congregação Cristã',
         summary: 'Guia inicial para visitantes.',
-        status: 'Disponivel',
+        status: 'Disponível',
+        reviewStatus: 'Revisão inicial',
+        lastReviewedAt: '2026-07-10',
         topics: [
             {
                 slug: 'hinos',
@@ -35,7 +37,21 @@ const denominations = [
                         shortAnswer: 'A pessoa fica de pé, fala o número do hino e aguarda a confirmação.',
                         category: 'Etiqueta de culto',
                         classification: 'costume_local',
-                        references: ['1 Corintios 14:40'],
+                        references: ['1 Coríntios 14:40'],
+                        reviewStatus: 'Revisão inicial',
+                        editorialNote: 'Resposta marcada como costume local.',
+                        sources: [
+                            {
+                                label: 'Referências bíblicas relacionadas',
+                                type: 'base_biblica',
+                                note: '1 Coríntios 14:40',
+                            },
+                            {
+                                label: 'Curadoria denominacional',
+                                type: 'curadoria',
+                                note: 'Síntese inicial baseada em práticas recorrentes.',
+                            },
+                        ],
                     },
                 ],
             },
@@ -57,7 +73,7 @@ const denominations = [
     },
     {
         slug: 'catolica',
-        name: 'Igreja Catolica',
+        name: 'Igreja Católica',
         summary: 'Conteudo futuro.',
         status: 'Em breve',
         topics: [],
@@ -84,6 +100,8 @@ describe('DoctrineGuide', () => {
         expect(screen.getByRole('heading', { name: 'Doutrinas e Costumes' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Congregação Cristã/i })).toHaveClass('selected');
         expect(screen.getByText('A pessoa fica de pé, fala o número do hino e aguarda a confirmação.')).toBeInTheDocument();
+        expect(screen.getByText('Fontes e revisão')).toBeInTheDocument();
+        expect(screen.getByText('Curadoria denominacional')).toBeInTheDocument();
 
         await user.type(screen.getByPlaceholderText('Buscar por véu, hino, terno, barba...'), 'terno');
         await user.click(screen.getByRole('button', { name: /Por que muitos homens usam terno/i }));

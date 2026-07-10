@@ -156,6 +156,12 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
                                 <span>{selectedDenomination.status}</span>
                                 <h2>{selectedDenomination.name}</h2>
                                 <p>{selectedDenomination.summary}</p>
+                                {selectedDenomination.reviewStatus && (
+                                    <small className="doctrine-review-line">
+                                        {selectedDenomination.reviewStatus}
+                                        {selectedDenomination.lastReviewedAt ? ` em ${formatReviewDate(selectedDenomination.lastReviewedAt)}` : ''}
+                                    </small>
+                                )}
                             </div>
                             <label className="doctrine-search">
                                 <Search className="h-4 w-4" />
@@ -201,4 +207,8 @@ function normalize(value: string) {
         .toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
+}
+
+function formatReviewDate(value: string) {
+    return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(new Date(`${value}T00:00:00`));
 }

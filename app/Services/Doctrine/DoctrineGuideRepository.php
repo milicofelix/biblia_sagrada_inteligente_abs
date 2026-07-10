@@ -14,14 +14,18 @@ class DoctrineGuideRepository
                 'slug' => 'congregacao-crista',
                 'name' => 'Congregação Cristã',
                 'summary' => 'Guia inicial para visitantes e novos frequentadores entenderem costumes, reverência e práticas do culto.',
-                'status' => 'Disponivel',
+                'status' => 'Disponível',
+                'reviewStatus' => 'Revisão inicial',
+                'lastReviewedAt' => '2026-07-10',
                 'topics' => $this->congregacaoCristaTopics(),
             ],
             [
                 'slug' => 'catolica',
-                'name' => 'Igreja Catolica',
+                'name' => 'Igreja Católica',
                 'summary' => 'História, sacramentos, liturgia e práticas devocionais em uma fase futura.',
                 'status' => 'Em breve',
+                'reviewStatus' => 'Pendente',
+                'lastReviewedAt' => null,
                 'topics' => [],
             ],
             [
@@ -29,6 +33,8 @@ class DoctrineGuideRepository
                 'name' => 'Assembleia de Deus',
                 'summary' => 'Pentecostalismo, culto, usos e costumes e organização ministerial em uma fase futura.',
                 'status' => 'Em breve',
+                'reviewStatus' => 'Pendente',
+                'lastReviewedAt' => null,
                 'topics' => [],
             ],
         ];
@@ -51,7 +57,7 @@ class DoctrineGuideRepository
      */
     private function congregacaoCristaTopics(): array
     {
-        return [
+        return $this->withEditorialMetadata([
             [
                 'slug' => 'primeira-visita',
                 'title' => 'Primeira visita',
@@ -62,14 +68,14 @@ class DoctrineGuideRepository
                         'shortAnswer' => 'Entre com discrição, procure um lugar sem interromper a ordem do culto e acompanhe os momentos de oração, hinos e palavra com reverência.',
                         'category' => 'Etiqueta de culto',
                         'classification' => 'costume_local',
-                        'references' => ['1 Corintios 14:40'],
+                        'references' => ['1 Coríntios 14:40'],
                     ],
                     [
                         'question' => 'Posso perguntar algo durante o culto?',
                         'shortAnswer' => 'Em regra, dúvidas são melhor tratadas antes ou depois do culto com alguém do ministério ou com uma pessoa experiente da comum congregação.',
                         'category' => 'Etiqueta de culto',
                         'classification' => 'tradicao_denominacional',
-                        'references' => ['1 Corintios 14:33'],
+                        'references' => ['1 Coríntios 14:33'],
                     ],
                 ],
             ],
@@ -83,12 +89,12 @@ class DoctrineGuideRepository
                         'shortAnswer' => 'Em muitas congregações, a pessoa fica de pé, fala o número do hino e aguarda o ancião ou cooperador confirmar. Depois da confirmação, costuma sentar-se novamente.',
                         'category' => 'Etiqueta de culto',
                         'classification' => 'costume_local',
-                        'references' => ['1 Corintios 14:40', 'Salmos 100:2'],
+                        'references' => ['1 Coríntios 14:40', 'Salmos 100:2'],
                     ],
                     [
                         'question' => 'Por que existe tanto cuidado com a ordem dos hinos?',
                         'shortAnswer' => 'O cuidado busca preservar ordem, reverência e unidade no culto. A música é vista como parte do serviço espiritual, não como apresentação individual.',
-                        'category' => 'Tradicao denominacional',
+                        'category' => 'Tradição denominacional',
                         'classification' => 'tradicao_denominacional',
                         'references' => ['Colossenses 3:16'],
                     ],
@@ -104,14 +110,14 @@ class DoctrineGuideRepository
                         'shortAnswer' => 'A prática é associada ao ensino de 1 Coríntios 11 e a uma compreensão de reverência durante a oração e o culto. A forma de uso pode variar conforme orientação local.',
                         'category' => 'Base bíblica e costume',
                         'classification' => 'base_biblica',
-                        'references' => ['1 Corintios 11:5-6', '1 Corintios 11:13'],
+                        'references' => ['1 Coríntios 11:5-6', '1 Coríntios 11:13'],
                     ],
                     [
                         'question' => 'Se o culto já começou, a mulher deve entrar com o véu na cabeça?',
                         'shortAnswer' => 'Em muitos lugares, orienta-se que sim, por respeito ao ambiente de culto já iniciado. Isso funciona mais como prática de reverência e costume local do que como regra universal explícita.',
                         'category' => 'Etiqueta de culto',
                         'classification' => 'costume_local',
-                        'references' => ['1 Corintios 14:40'],
+                        'references' => ['1 Coríntios 14:40'],
                     ],
                 ],
             ],
@@ -125,14 +131,14 @@ class DoctrineGuideRepository
                         'shortAnswer' => 'O terno costuma expressar sobriedade, respeito e apresentação formal no culto. Não há mandamento bíblico exigindo terno, mas há uma tradição de reverência adotada pela comunidade.',
                         'category' => 'Tradição denominacional',
                         'classification' => 'tradicao_denominacional',
-                        'references' => ['Romanos 12:1', '1 Timoteo 2:9'],
+                        'references' => ['Romanos 12:1', '1 Timóteo 2:9'],
                     ],
                     [
                         'question' => 'Por que alguns orientam homens a fazer a barba?',
                         'shortAnswer' => 'Essa orientação costuma estar ligada a padrões de apresentação, sobriedade e costume interno. Deve ser explicada como prática denominacional/local, não como mandamento bíblico direto.',
                         'category' => 'Costume local',
                         'classification' => 'costume_local',
-                        'references' => ['1 Samuel 16:7', '1 Corintios 10:31'],
+                        'references' => ['1 Samuel 16:7', '1 Coríntios 10:31'],
                     ],
                 ],
             ],
@@ -150,6 +156,68 @@ class DoctrineGuideRepository
                     ],
                 ],
             ],
+        ]);
+    }
+
+    /**
+     * @param  array<int, array<string, mixed>>  $topics
+     * @return array<int, array<string, mixed>>
+     */
+    private function withEditorialMetadata(array $topics): array
+    {
+        return collect($topics)
+            ->map(function (array $topic): array {
+                $topic['questions'] = collect($topic['questions'])
+                    ->map(fn (array $question): array => [
+                        ...$question,
+                        'reviewStatus' => 'Revisão inicial',
+                        'editorialNote' => $this->editorialNote($question['classification']),
+                        'sources' => $this->sourcesFor($question),
+                    ])
+                    ->all();
+
+                return $topic;
+            })
+            ->all();
+    }
+
+    /**
+     * @return array<int, array{label: string, type: string, note: string}>
+     */
+    private function sourcesFor(array $question): array
+    {
+        $sources = [
+            [
+                'label' => 'Referências bíblicas relacionadas',
+                'type' => 'base_biblica',
+                'note' => implode(', ', $question['references']),
+            ],
         ];
+
+        if ($question['classification'] !== 'base_biblica') {
+            $sources[] = [
+                'label' => 'Curadoria denominacional',
+                'type' => 'curadoria',
+                'note' => 'Síntese inicial baseada em práticas recorrentes observadas em contexto congregacional. Requer validação local para casos sensíveis.',
+            ];
+        }
+
+        $sources[] = [
+            'label' => 'Observação pastoral',
+            'type' => 'orientacao',
+            'note' => 'Costumes podem variar por localidade; confirme detalhes com o ministério da comum congregação.',
+        ];
+
+        return $sources;
+    }
+
+    private function editorialNote(string $classification): string
+    {
+        return match ($classification) {
+            'base_biblica' => 'Resposta marcada como base bíblica por se apoiar diretamente em referências bíblicas explícitas.',
+            'tradicao_denominacional' => 'Resposta marcada como tradição denominacional: explica uma prática da comunidade sem tratá-la como mandamento bíblico universal.',
+            'costume_local' => 'Resposta marcada como costume local: pode variar conforme orientação da comum congregação.',
+            default => 'Resposta em revisão editorial.',
+        };
     }
 }

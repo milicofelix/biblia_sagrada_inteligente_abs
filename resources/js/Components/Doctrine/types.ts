@@ -6,6 +6,15 @@ export type DoctrineQuestion = {
     category: string;
     classification: DoctrineClassification;
     references: string[];
+    reviewStatus?: string | null;
+    editorialNote?: string | null;
+    sources?: DoctrineSource[];
+};
+
+export type DoctrineSource = {
+    label: string;
+    type: string;
+    note: string;
 };
 
 export type DoctrineTopic = {
@@ -20,5 +29,7 @@ export type DenominationGuide = {
     name: string;
     summary: string;
     status: string;
+    reviewStatus?: string | null;
+    lastReviewedAt?: string | null;
     topics: DoctrineTopic[];
 };
