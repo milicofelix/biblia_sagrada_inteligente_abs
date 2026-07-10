@@ -21,18 +21,18 @@ vi.mock('@inertiajs/react', () => ({
 const denominations = [
     {
         slug: 'congregacao-crista',
-        name: 'Congregacao Crista',
+        name: 'Congregação Cristã',
         summary: 'Guia inicial para visitantes.',
         status: 'Disponivel',
         topics: [
             {
                 slug: 'hinos',
-                title: 'Hinos e participacao',
+                title: 'Hinos e participação',
                 description: 'Como funciona o pedido de hinos.',
                 questions: [
                     {
                         question: 'Como pedir um hino durante o culto?',
-                        shortAnswer: 'A pessoa fica de pe, fala o numero do hino e aguarda a confirmacao.',
+                        shortAnswer: 'A pessoa fica de pé, fala o número do hino e aguarda a confirmação.',
                         category: 'Etiqueta de culto',
                         classification: 'costume_local',
                         references: ['1 Corintios 14:40'],
@@ -41,13 +41,13 @@ const denominations = [
             },
             {
                 slug: 'vestimenta',
-                title: 'Vestimenta e aparencia',
-                description: 'Perguntas sobre apresentacao no culto.',
+                title: 'Vestimenta e aparência',
+                description: 'Perguntas sobre apresentação no culto.',
                 questions: [
                     {
                         question: 'Por que muitos homens usam terno?',
                         shortAnswer: 'O terno costuma expressar sobriedade e respeito no culto.',
-                        category: 'Tradicao denominacional',
+                        category: 'Tradição denominacional',
                         classification: 'tradicao_denominacional',
                         references: ['Romanos 12:1'],
                     },
@@ -65,6 +65,10 @@ const denominations = [
 ];
 
 describe('DoctrineGuide', () => {
+    beforeEach(() => {
+        vi.restoreAllMocks();
+    });
+
     it('exibe guia de doutrinas e permite consultar uma pergunta curada', async () => {
         const user = userEvent.setup();
 
@@ -78,17 +82,17 @@ describe('DoctrineGuide', () => {
         );
 
         expect(screen.getByRole('heading', { name: 'Doutrinas e Costumes' })).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /Congregacao Crista/i })).toHaveClass('selected');
-        expect(screen.getByText('A pessoa fica de pe, fala o numero do hino e aguarda a confirmacao.')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /Congregação Cristã/i })).toHaveClass('selected');
+        expect(screen.getByText('A pessoa fica de pé, fala o número do hino e aguarda a confirmação.')).toBeInTheDocument();
 
-        await user.type(screen.getByPlaceholderText('Buscar por veu, hino, terno, barba...'), 'terno');
+        await user.type(screen.getByPlaceholderText('Buscar por véu, hino, terno, barba...'), 'terno');
         await user.click(screen.getByRole('button', { name: /Por que muitos homens usam terno/i }));
 
         expect(screen.getByText('O terno costuma expressar sobriedade e respeito no culto.')).toBeInTheDocument();
-        expect(screen.getAllByText('Tradicao denominacional').length).toBeGreaterThan(0);
+        expect(screen.getAllByText('Tradição denominacional').length).toBeGreaterThan(0);
     });
 
-    it('navega de volta para a Biblia pelo botao superior', async () => {
+    it('navega de volta para a Bíblia pelo botão superior', async () => {
         const user = userEvent.setup();
 
         render(
@@ -100,8 +104,46 @@ describe('DoctrineGuide', () => {
             />,
         );
 
-        await user.click(screen.getByRole('button', { name: 'Voltar para a Biblia' }));
+        await user.click(screen.getByRole('button', { name: 'Voltar para a Bíblia' }));
 
         expect(routerGet).toHaveBeenCalledWith('/');
+    });
+
+    it('consulta o assistente de dúvidas e seleciona a resposta encontrada pelo backend', async () => {
+        const user = userEvent.setup();
+        const fetchMock = vi.spyOn(window, 'fetch').mockResolvedValue({
+            ok: true,
+            json: async () => ({
+                answer: {
+                    question: {
+                        question: 'Por que muitos homens usam terno?',
+                        shortAnswer: 'O terno costuma expressar sobriedade e respeito no culto.',
+                        category: 'Tradição denominacional',
+                        classification: 'tradicao_denominacional',
+                        references: ['Romanos 12:1'],
+                    },
+                    confidence: 42,
+                    suggestions: [],
+                },
+            }),
+        } as Response);
+
+        render(
+            <DoctrineGuide
+                stats={{ verses: 31098 }}
+                settings={{ theme: 'light' }}
+                denominations={denominations}
+                featuredQuestions={[denominations[0].topics[0].questions[0]]}
+            />,
+        );
+
+        await user.type(screen.getByPlaceholderText('Ex: por que preciso fazer a barba?'), 'por que usar terno');
+        await user.click(screen.getByRole('button', { name: 'Perguntar' }));
+
+        expect(fetchMock).toHaveBeenCalledWith(
+            '/doutrinas-costumes/perguntar?denomination=congregacao-crista&question=por+que+usar+terno',
+            expect.objectContaining({ headers: { Accept: 'application/json' } }),
+        );
+        expect(await screen.findByText('O terno costuma expressar sobriedade e respeito no culto.')).toBeInTheDocument();
     });
 });

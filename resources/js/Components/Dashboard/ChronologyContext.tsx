@@ -13,10 +13,10 @@ export function ChronologyContext({ timeline, reference = '' }: ChronologyContex
             <div className="mt-4 rounded-md border border-[#e4e2da] bg-[#fafaf7] p-4">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#111827]">
                     <CalendarDays className="h-4 w-4 text-[#2f5d3a]" />
-                    Cronologia biblica
+                    Cronologia bíblica
                 </div>
                 <p className="mt-2 text-sm leading-6 text-[#4b5563]">
-                    Busque uma passagem importada para posiciona-la na grande narrativa biblica.
+                    Busque uma passagem importada para posicioná-la na grande narrativa bíblica.
                 </p>
             </div>
         );
@@ -30,7 +30,7 @@ export function ChronologyContext({ timeline, reference = '' }: ChronologyContex
                 <div>
                     <div className="flex items-center gap-2 text-sm font-semibold text-[#111827]">
                         <CalendarDays className="h-4 w-4 text-[#2f5d3a]" />
-                        Cronologia biblica
+                        Cronologia bíblica
                     </div>
                     <h4 className="mt-2 text-base font-semibold text-[#111827]">{timeline.phase.title}</h4>
                     <p className="mt-1 text-sm leading-6 text-[#4b5563]">{timeline.phase.period}</p>
@@ -42,7 +42,7 @@ export function ChronologyContext({ timeline, reference = '' }: ChronologyContex
 
             <div className="mt-4">
                 <div className="flex items-center justify-between text-xs font-semibold uppercase text-[#6b7280]">
-                    <span>Inicio</span>
+                    <span>Início</span>
                     <span>Fase {timeline.phase.position} de {timeline.phase.total}</span>
                     <span>Consumacao</span>
                 </div>
@@ -71,7 +71,7 @@ export function ChronologyContext({ timeline, reference = '' }: ChronologyContex
                 <TimelineNeighbor
                     icon="next"
                     title={timeline.nextPhase?.title ?? 'Depois desta fase'}
-                    period={timeline.nextPhase?.period ?? 'Esta passagem aponta para a consumacao da historia biblica.'}
+                    period={timeline.nextPhase?.period ?? 'Esta passagem aponta para a consumação da história bíblica.'}
                 />
             </div>
         </div>

@@ -3,16 +3,16 @@ import { BookOpen, CalendarDays, Church, Clock3, Home, Landmark, Library, PenLin
 import type { DashboardStats, NavigationItem } from '../../types/dashboard';
 
 const navigationItems: NavigationItem[] = [
-    { label: 'Inicio', icon: Home },
-    { label: 'Biblia', icon: BookOpen },
+    { label: 'Início', icon: Home },
+    { label: 'Bíblia', icon: BookOpen },
     { label: 'Estudos', icon: Library },
     { label: 'Planos de Leitura', icon: CalendarDays },
-    { label: 'Diario de Cultos', icon: Church },
-    { label: 'Doutrinas e Costumes', icon: Landmark },
+    { label: 'Diário de Cultos', icon: Church },
+    { label: 'Doutrinas', icon: Landmark },
     { label: 'Favoritos', icon: Star },
-    { label: 'Anotacoes', icon: PenLine },
-    { label: 'Historico', icon: Clock3 },
-    { label: 'Configuracoes', icon: Settings },
+    { label: 'Anotações', icon: PenLine },
+    { label: 'Histórico', icon: Clock3 },
+    { label: 'Configurações', icon: Settings },
 ];
 
 type DashboardSidebarProps = {
@@ -21,7 +21,7 @@ type DashboardSidebarProps = {
     onNavigate?: (label: string) => void;
 };
 
-export function DashboardSidebar({ stats, activeLabel = 'Biblia', onNavigate }: DashboardSidebarProps) {
+export function DashboardSidebar({ stats, activeLabel = 'Bíblia', onNavigate }: DashboardSidebarProps) {
     return (
         <aside className="bible-sidebar">
             <AppLogo />
@@ -39,7 +39,7 @@ export function DashboardSidebar({ stats, activeLabel = 'Biblia', onNavigate }: 
 
             <div className="sidebar-note">
                 <p>Joao 3:16</p>
-                <span>{stats.verses ?? 0} versiculos indexados</span>
+                <span>{stats.verses ?? 0} versículos indexados</span>
             </div>
         </aside>
     );
@@ -52,7 +52,7 @@ export function AppLogo() {
                 <BookOpen className="h-7 w-7" />
             </div>
             <div>
-                <strong>BIBLIA</strong>
+                <strong>BÍBLIA</strong>
                 <span>INTELIGENTE</span>
             </div>
         </div>

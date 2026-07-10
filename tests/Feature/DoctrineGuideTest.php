@@ -34,4 +34,27 @@ class DoctrineGuideTest extends TestCase
             ->get('/doutrinas-costumes')
             ->assertRedirect('/login');
     }
+
+    public function test_user_can_ask_doctrine_question_and_receive_curated_match(): void
+    {
+        $user = User::factory()->create();
+
+        $this
+            ->actingAs($user)
+            ->getJson('/doutrinas-costumes/perguntar?denomination=congregacao-crista&question=por%20que%20preciso%20fazer%20a%20barba')
+            ->assertOk()
+            ->assertJsonPath('answer.question.question', 'Por que alguns orientam homens a fazer a barba?')
+            ->assertJsonPath('answer.question.classification', 'costume_local');
+    }
+
+    public function test_doctrine_question_returns_suggestions_when_match_is_weak(): void
+    {
+        $user = User::factory()->create();
+
+        $this
+            ->actingAs($user)
+            ->getJson('/doutrinas-costumes/perguntar?denomination=congregacao-crista&question=estacionamento')
+            ->assertOk()
+            ->assertJsonPath('answer.question', null);
+    }
 }

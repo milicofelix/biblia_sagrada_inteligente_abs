@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react';
 
 import { DashboardSidebar } from '../Components/Dashboard/Sidebar';
 import { DenominationSelector } from '../Components/Doctrine/DenominationSelector';
+import { DoctrineAskBox } from '../Components/Doctrine/DoctrineAskBox';
+import type { DoctrineAskResult } from '../Components/Doctrine/DoctrineAskBox';
 import { DoctrineAnswerPanel } from '../Components/Doctrine/DoctrineAnswerPanel';
 import { DoctrineTopicList } from '../Components/Doctrine/DoctrineTopicList';
 import type { DenominationGuide, DoctrineQuestion } from '../Components/Doctrine/types';
@@ -26,6 +28,10 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
     const [selectedSlug, setSelectedSlug] = useState(firstAvailable?.slug ?? denominations[0]?.slug ?? '');
     const selectedDenomination = denominations.find((denomination) => denomination.slug === selectedSlug) ?? firstAvailable;
     const [query, setQuery] = useState('');
+    const [askValue, setAskValue] = useState('');
+    const [askResult, setAskResult] = useState<DoctrineAskResult | null>(null);
+    const [askError, setAskError] = useState<string | null>(null);
+    const [askProcessing, setAskProcessing] = useState(false);
     const [selectedQuestion, setSelectedQuestion] = useState<DoctrineQuestion | null>(featuredQuestions[0] ?? null);
 
     const filteredTopics = useMemo(() => {
@@ -52,17 +58,17 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
     }, [query, selectedDenomination]);
 
     function navigate(label: string) {
-        if (label === 'Doutrinas e Costumes') {
+        if (label === 'Doutrinas') {
             return;
         }
 
-        if (label === 'Diario de Cultos') {
+        if (label === 'Diário de Cultos') {
             router.get('/diario-cultos');
 
             return;
         }
 
-        if (label === 'Configuracoes') {
+        if (label === 'Configurações') {
             router.get('/configuracoes');
 
             return;
@@ -78,24 +84,63 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
         setSelectedSlug(slug);
         setSelectedQuestion(firstQuestion);
         setQuery('');
+        setAskValue('');
+        setAskResult(null);
+        setAskError(null);
+    }
+
+    async function askDoctrineQuestion() {
+        if (!selectedDenomination || askValue.trim().length < 3) {
+            return;
+        }
+
+        setAskProcessing(true);
+        setAskError(null);
+
+        try {
+            const search = new URLSearchParams({
+                denomination: selectedDenomination.slug,
+                question: askValue,
+            });
+            const response = await fetch(`/doutrinas-costumes/perguntar?${search.toString()}`, {
+                headers: { Accept: 'application/json' },
+            });
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message ?? 'Não foi possível consultar o guia agora.');
+            }
+
+            const result = data.answer as DoctrineAskResult;
+            setAskResult(result);
+
+            if (result.question) {
+                setSelectedQuestion(result.question);
+                setQuery('');
+            }
+        } catch (error) {
+            setAskError(error instanceof Error ? error.message : 'Não foi possível consultar o guia agora.');
+        } finally {
+            setAskProcessing(false);
+        }
     }
 
     return (
         <>
             <Head title="Doutrinas e Costumes" />
             <main className={`settings-shell doctrine-shell ${settings.theme === 'night' ? 'theme-night' : ''}`}>
-                <DashboardSidebar stats={stats} activeLabel="Doutrinas e Costumes" onNavigate={navigate} />
+                <DashboardSidebar stats={stats} activeLabel="Doutrinas" onNavigate={navigate} />
 
                 <section className="settings-main doctrine-main">
                     <header className="settings-header doctrine-header">
                         <div>
                             <span>Guia denominacional</span>
                             <h1>Doutrinas e Costumes</h1>
-                            <p>{shared.auth?.user?.name ?? 'Leitor'}, entenda praticas da igreja com respeito, contexto e referencias.</p>
+                            <p>{shared.auth?.user?.name ?? 'Leitor'}, entenda práticas da igreja com respeito, contexto e referências.</p>
                         </div>
                         <button type="button" className="settings-back" onClick={() => router.get('/')}>
                             <BookOpen className="h-4 w-4" />
-                            Voltar para a Biblia
+                            Voltar para a Bíblia
                         </button>
                     </header>
 
@@ -117,11 +162,25 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
                                 <input
                                     value={query}
                                     onChange={(event) => setQuery(event.target.value)}
-                                    placeholder="Buscar por veu, hino, terno, barba..."
+                                    placeholder="Buscar por véu, hino, terno, barba..."
                                 />
                             </label>
                         </section>
                     )}
+
+                    <DoctrineAskBox
+                        value={askValue}
+                        result={askResult}
+                        error={askError}
+                        processing={askProcessing}
+                        onChange={setAskValue}
+                        onSubmit={askDoctrineQuestion}
+                        onSelectSuggestion={(question) => {
+                            setSelectedQuestion(question);
+                            setAskResult(null);
+                            setQuery('');
+                        }}
+                    />
 
                     <section className="doctrine-content">
                         <DoctrineTopicList

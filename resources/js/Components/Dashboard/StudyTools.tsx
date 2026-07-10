@@ -67,7 +67,7 @@ export function StudyTools({ text }: StudyToolsProps) {
 
             {mode === 'summary' && (
                 <div className="mt-4 grid gap-3 lg:grid-cols-2">
-                    <StudyList title="Resumo" items={parsed.summary} empty="O agente ainda nao trouxe um resumo claro." />
+                    <StudyList title="Resumo" items={parsed.summary} empty="O agente ainda não trouxe um resumo claro." />
                     <StudyList title="Pontos principais" items={parsed.keyPoints} empty="Os pontos principais aparecerao aqui." />
                     {parsed.readingPlan.length > 0 && (
                         <div className="lg:col-span-2">

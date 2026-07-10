@@ -5,7 +5,7 @@ import type { ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 
 createInertiaApp({
-    title: (title) => (title ? `${title} - Biblia Sagrada Inteligente ABS` : 'Biblia Sagrada Inteligente ABS'),
+    title: (title) => (title ? `${title} - Bíblia Sagrada Inteligente ABS` : 'Bíblia Sagrada Inteligente ABS'),
     resolve: (name) => {
         const pages = import.meta.glob<{ default: ComponentType }>('./Pages/**/*.{jsx,tsx}', { eager: true });
 

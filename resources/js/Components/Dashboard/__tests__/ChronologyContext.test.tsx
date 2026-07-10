@@ -29,16 +29,16 @@ describe('ChronologyContext', () => {
     it('mostra a fase cronologica da passagem atual', () => {
         render(<ChronologyContext timeline={timeline} reference="Joao 3:16" />);
 
-        expect(screen.getByText('Cronologia biblica')).toBeInTheDocument();
+        expect(screen.getByText('Cronologia bíblica')).toBeInTheDocument();
         expect(screen.getByText('Jesus, Reino e Evangelho')).toBeInTheDocument();
         expect(screen.getByText('Joao 3:16 · Novo Testamento')).toBeInTheDocument();
         expect(screen.getByText('Fase 5 de 7')).toBeInTheDocument();
         expect(screen.getByText('Joao 3:16 dentro de Jesus, Reino e Evangelho.')).toBeInTheDocument();
     });
 
-    it('orienta o usuario quando nao ha passagem importada', () => {
+    it('orienta o usuário quando não há passagem importada', () => {
         render(<ChronologyContext timeline={null} reference="Joao 3:16" />);
 
-        expect(screen.getByText('Busque uma passagem importada para posiciona-la na grande narrativa biblica.')).toBeInTheDocument();
+        expect(screen.getByText('Busque uma passagem importada para posicioná-la na grande narrativa bíblica.')).toBeInTheDocument();
     });
 });

@@ -10,7 +10,7 @@ type DoctrineTopicListProps = {
 
 export function DoctrineTopicList({ topics, selectedQuestion, onSelectQuestion }: DoctrineTopicListProps) {
     return (
-        <section className="doctrine-topics" aria-label="Topicos de doutrina e costumes">
+        <section className="doctrine-topics" aria-label="Tópicos de doutrina e costumes">
             {topics.map((topic) => (
                 <article key={topic.slug} className="doctrine-topic-card">
                     <header>

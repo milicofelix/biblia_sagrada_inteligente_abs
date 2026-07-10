@@ -3,8 +3,8 @@ import { BookOpen, Landmark, Scale } from 'lucide-react';
 import type { DoctrineQuestion } from './types';
 
 const classificationLabels: Record<string, string> = {
-    base_biblica: 'Base biblica',
-    tradicao_denominacional: 'Tradicao denominacional',
+    base_biblica: 'Base bíblica',
+    tradicao_denominacional: 'Tradição denominacional',
     costume_local: 'Costume local',
 };
 
@@ -18,7 +18,7 @@ export function DoctrineAnswerPanel({ question }: DoctrineAnswerPanelProps) {
             <aside className="doctrine-answer-panel is-empty">
                 <Landmark className="h-8 w-8" />
                 <h2>Escolha uma pergunta</h2>
-                <p>As respostas destacam o que e pratica biblica, tradicao da denominacao ou costume local.</p>
+                <p>As respostas destacam o que é prática bíblica, tradição da denominação ou costume local.</p>
             </aside>
         );
     }
@@ -40,7 +40,7 @@ export function DoctrineAnswerPanel({ question }: DoctrineAnswerPanelProps) {
             <div className="doctrine-references">
                 <strong>
                     <BookOpen className="h-4 w-4" />
-                    Referencias relacionadas
+                    Referências relacionadas
                 </strong>
                 <ul>
                     {question.references.map((reference) => (
@@ -50,7 +50,7 @@ export function DoctrineAnswerPanel({ question }: DoctrineAnswerPanelProps) {
             </div>
 
             <small>
-                Costumes podem variar por localidade. Use este guia como orientacao inicial e confirme pontos sensiveis com o ministerio local.
+                Costumes podem variar por localidade. Use este guia como orientação inicial e confirme pontos sensíveis com o ministério local.
             </small>
         </aside>
     );

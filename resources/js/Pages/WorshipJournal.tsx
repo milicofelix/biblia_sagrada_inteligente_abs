@@ -54,7 +54,7 @@ const WORSHIP_PRELOAD_STEPS = [
     { until: 55, message: 'Acionando o agente IA', detail: 'Enviando o culto para a fila de estudo biblico pastoral.' },
     { until: 75, message: 'Gerando resumo inteligente', detail: 'O agente esta organizando resumo, contexto, aplicacoes e pontos para revisao.' },
     { until: 92, message: 'Atualizando o diario', detail: 'Aguardando o retorno do estudo para exibir o card sem precisar atualizar a pagina.' },
-    { until: 100, message: 'Estudo pronto', detail: 'Resumo recebido e Diario de Cultos atualizado.' },
+    { until: 100, message: 'Estudo pronto', detail: 'Resumo recebido e Diário de Cultos atualizado.' },
 ];
 
 const emptyForm = () => ({
@@ -75,7 +75,7 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
         isOpen: false,
         percent: 0,
         message: 'Preparando registro',
-        detail: 'Aguarde enquanto organizamos o Diario de Cultos.',
+        detail: 'Aguarde enquanto organizamos o Diário de Cultos.',
     });
     const form = useForm(emptyForm());
 
@@ -105,7 +105,7 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
         }
 
         if (trackedEntry.status === 'completed' && trackedEntry.aiStudy) {
-            setPreloadProgress(100, 'Estudo pronto', trackedEntry.progressMessage ?? 'Resumo recebido e Diario de Cultos atualizado.', true);
+            setPreloadProgress(100, 'Estudo pronto', trackedEntry.progressMessage ?? 'Resumo recebido e Diário de Cultos atualizado.', true);
             const closeTimer = window.setTimeout(() => {
                 setPreload((current) => ({ ...current, isOpen: false }));
                 setTrackedEntryId(null);
@@ -115,7 +115,7 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
         }
 
         if (trackedEntry.status === 'failed') {
-            setPreloadProgress(100, 'Nao foi possivel concluir', trackedEntry.error ?? trackedEntry.progressMessage ?? 'O agente retornou uma falha. Revise o card do culto.', true);
+            setPreloadProgress(100, 'Não foi possível concluir', trackedEntry.error ?? trackedEntry.progressMessage ?? 'O agente retornou uma falha. Revise o card do culto.', true);
             const closeTimer = window.setTimeout(() => {
                 setPreload((current) => ({ ...current, isOpen: false }));
                 setTrackedEntryId(null);
@@ -224,15 +224,15 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
                 isOpen: true,
                 percent: 8,
                 message: 'Salvando alteracoes',
-                detail: 'Atualizando o registro e preparando nova leitura do agente quando necessario.',
+                detail: 'Atualizando o registro e preparando nova leitura do agente quando necessário.',
             });
 
             form.patch(`/diario-cultos/${editingEntryId}`, {
                 preserveScroll: true,
                 preserveState: false,
-                onStart: () => setPreloadProgress(18, 'Salvando alteracoes', 'Enviando a atualizacao para o Diario de Cultos.'),
+                onStart: () => setPreloadProgress(18, 'Salvando alterações', 'Enviando a atualização para o Diário de Cultos.'),
                 onSuccess: () => {
-                    setPreloadProgress(58, 'Registro atualizado', 'O agente IA foi acionado. Vamos acompanhar a geracao automaticamente.');
+                    setPreloadProgress(58, 'Registro atualizado', 'O agente IA foi acionado. Vamos acompanhar a geração automaticamente.');
                     cancelEdit();
                 },
                 onError: () => {
@@ -244,7 +244,7 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
                     });
                     window.setTimeout(() => setPreload((current) => ({ ...current, isOpen: false })), 1400);
                 },
-                onFinish: () => setPreloadProgress(50, 'Processando retorno', 'Atualizando o Diario de Cultos sem exigir refresh manual.'),
+                onFinish: () => setPreloadProgress(50, 'Processando retorno', 'Atualizando o Diário de Cultos sem exigir refresh manual.'),
             });
 
             return;
@@ -255,15 +255,15 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
             isOpen: true,
             percent: 8,
             message: 'Salvando o culto',
-            detail: 'Registrando data, passagem, tema e suas anotacoes pessoais.',
+            detail: 'Registrando data, passagem, tema e suas anotações pessoais.',
         });
 
         form.post('/diario-cultos', {
             preserveScroll: true,
             preserveState: false,
-            onStart: () => setPreloadProgress(18, 'Salvando o culto', 'Enviando o formulario para o Diario de Cultos.'),
+            onStart: () => setPreloadProgress(18, 'Salvando o culto', 'Enviando o formulário para o Diário de Cultos.'),
             onSuccess: () => {
-                setPreloadProgress(58, 'Culto registrado', 'O agente IA foi acionado. Vamos acompanhar a geracao automaticamente.');
+                setPreloadProgress(58, 'Culto registrado', 'O agente IA foi acionado. Vamos acompanhar a geração automaticamente.');
                 form.reset('passage_reference', 'title', 'church_name', 'preacher_name', 'personal_notes');
             },
             onError: () => {
@@ -275,7 +275,7 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
                 });
                 window.setTimeout(() => setPreload((current) => ({ ...current, isOpen: false })), 1400);
             },
-            onFinish: () => setPreloadProgress(50, 'Processando retorno', 'Atualizando o Diario de Cultos sem exigir refresh manual.'),
+            onFinish: () => setPreloadProgress(50, 'Processando retorno', 'Atualizando o Diário de Cultos sem exigir refresh manual.'),
         });
     }
 
@@ -301,7 +301,7 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
     function deleteEntry(entry: WorshipJournalEntry) {
         const title = entry.title || entry.passageReference;
 
-        if (!window.confirm(`Excluir o registro "${title}" do Diario de Cultos?`)) {
+        if (!window.confirm(`Excluir o registro "${title}" do Diário de Cultos?`)) {
             return;
         }
 
@@ -318,17 +318,17 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
     }
 
     function navigate(label: string) {
-        if (label === 'Diario de Cultos') {
+        if (label === 'Diário de Cultos') {
             return;
         }
 
-        if (label === 'Configuracoes') {
+        if (label === 'Configurações') {
             router.get('/configuracoes');
 
             return;
         }
 
-        if (label === 'Doutrinas e Costumes') {
+        if (label === 'Doutrinas') {
             router.get('/doutrinas-costumes');
 
             return;
@@ -339,20 +339,20 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
 
     return (
         <>
-            <Head title="Diario de Cultos" />
+            <Head title="Diário de Cultos" />
             <main className={`settings-shell worship-shell ${settings.theme === 'night' ? 'theme-night' : ''}`}>
-                <DashboardSidebar stats={stats} activeLabel="Diario de Cultos" onNavigate={navigate} />
+                <DashboardSidebar stats={stats} activeLabel="Diário de Cultos" onNavigate={navigate} />
 
                 <section className="settings-main">
                     <header className="settings-header">
                         <div>
                             <span>Caminhada nos cultos</span>
-                            <h1>Diario de Cultos</h1>
+                            <h1>Diário de Cultos</h1>
                             <p>{shared.auth?.user?.name ?? 'Leitor'}, registre a passagem pregada e preserve o estudo gerado pela IA.</p>
                         </div>
                         <button type="button" className="settings-back" onClick={() => router.get('/')} disabled={preload.isOpen || form.processing}>
                             <BookOpen className="h-4 w-4" />
-                            Voltar para a Biblia
+                            Voltar para a Bíblia
                         </button>
                     </header>
 
@@ -421,7 +421,7 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
                         </div>
 
                         <label className="settings-field">
-                            <span>Anotacoes pessoais</span>
+                            <span>Anotações pessoais</span>
                             <textarea
                                 value={form.data.personal_notes}
                                 onChange={(event) => form.setData('personal_notes', event.target.value)}
@@ -459,7 +459,7 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
                                 )}
                                 <button type="submit" disabled={preload.isOpen || form.processing}>
                                     <Save className="h-4 w-4" />
-                                    {form.processing ? 'Salvando...' : editingEntry ? 'Salvar alteracoes' : 'Registrar culto'}
+                                    {form.processing ? 'Salvando...' : editingEntry ? 'Salvar alterações' : 'Registrar culto'}
                                 </button>
                             </div>
                         </footer>

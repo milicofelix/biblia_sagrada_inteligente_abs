@@ -69,7 +69,7 @@ describe('WorshipJournal', () => {
 
         render(<WorshipJournal stats={{ verses: 31098 }} settings={{ theme: 'light' }} entries={entries} />);
 
-        expect(screen.getByRole('heading', { name: 'Diario de Cultos' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Diário de Cultos' })).toBeInTheDocument();
         expect(screen.getByText('Socorro de Deus')).toBeInTheDocument();
         expect(screen.getByText('Resumo do culto gerado pela IA.')).toBeInTheDocument();
 
@@ -78,13 +78,13 @@ describe('WorshipJournal', () => {
         expect(post).toHaveBeenCalledWith('/diario-cultos', expect.objectContaining({ preserveScroll: true }));
     });
 
-    it('carrega um registro no formulario e envia alteracoes', async () => {
+    it('carrega um registro no formulário e envia alterações', async () => {
         const user = userEvent.setup();
 
         render(<WorshipJournal stats={{ verses: 31098 }} settings={{ theme: 'light' }} entries={entries} />);
 
         await user.click(screen.getByRole('button', { name: 'Editar' }));
-        await user.click(screen.getByRole('button', { name: 'Salvar alteracoes' }));
+        await user.click(screen.getByRole('button', { name: 'Salvar alterações' }));
 
         expect(setData).toHaveBeenCalledWith('worship_date', '2026-06-14');
         expect(setData).toHaveBeenCalledWith('passage_reference', 'Salmos 44:26');
@@ -95,14 +95,14 @@ describe('WorshipJournal', () => {
         expect(patch).toHaveBeenCalledWith('/diario-cultos/1', expect.objectContaining({ preserveScroll: true }));
     });
 
-    it('pede confirmacao e exclui um registro', async () => {
+    it('pede confirmação e exclui um registro', async () => {
         const user = userEvent.setup();
 
         render(<WorshipJournal stats={{ verses: 31098 }} settings={{ theme: 'light' }} entries={entries} />);
 
         await user.click(screen.getByRole('button', { name: 'Excluir' }));
 
-        expect(window.confirm).toHaveBeenCalledWith('Excluir o registro "Socorro de Deus" do Diario de Cultos?');
+        expect(window.confirm).toHaveBeenCalledWith('Excluir o registro "Socorro de Deus" do Diário de Cultos?');
         expect(deleteRoute).toHaveBeenCalledWith('/diario-cultos/1', expect.objectContaining({ preserveScroll: true }));
     });
 
@@ -121,13 +121,13 @@ describe('WorshipJournal', () => {
                         status: 'running',
                         progressPercent: 72,
                         progressStep: 'consultando-ia',
-                        progressMessage: 'Enviando o conteudo para o agente IA gerar o estudo pastoral.',
+                        progressMessage: 'Enviando o conteúdo para o agente IA gerar o estudo pastoral.',
                     },
                 ]}
             />,
         );
 
-        expect(screen.getByText('Enviando o conteudo para o agente IA gerar o estudo pastoral.')).toBeInTheDocument();
+        expect(screen.getByText('Enviando o conteúdo para o agente IA gerar o estudo pastoral.')).toBeInTheDocument();
         expect(screen.getByText('72%')).toBeInTheDocument();
     });
 });

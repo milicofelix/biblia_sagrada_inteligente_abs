@@ -673,6 +673,7 @@
 
     .doctrine-denominations,
     .doctrine-overview,
+    .doctrine-ask-box,
     .doctrine-content {
         width: min(100%, 1120px);
         margin-inline: auto;
@@ -734,6 +735,104 @@
         background: rgba(255, 251, 244, 0.78);
         padding: 1.35rem 1.5rem;
         box-shadow: 0 20px 45px rgba(81, 53, 21, 0.08);
+    }
+
+    .doctrine-ask-box {
+        display: grid;
+        gap: 1rem;
+        border: 1px solid rgba(53, 99, 60, 0.18);
+        border-radius: 0.55rem;
+        background: rgba(239, 248, 234, 0.76);
+        padding: 1.2rem 1.35rem;
+        box-shadow: 0 20px 45px rgba(45, 76, 39, 0.08);
+    }
+
+    .doctrine-ask-box > div:first-child {
+        display: grid;
+        gap: 0.25rem;
+    }
+
+    .doctrine-ask-box span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: #35633c;
+        font-size: 0.76rem;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .doctrine-ask-box h2 {
+        margin: 0;
+        color: #263f2b;
+        font-family: Georgia, Cambria, 'Times New Roman', serif;
+        font-size: 1.25rem;
+    }
+
+    .doctrine-ask-box form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.7rem;
+    }
+
+    .doctrine-ask-box input {
+        min-height: 2.85rem;
+        border: 1px solid rgba(53, 99, 60, 0.18);
+        border-radius: 0.5rem;
+        background: rgba(255, 255, 255, 0.78);
+        color: #263f2b;
+        padding: 0 0.9rem;
+        font: inherit;
+        outline: 0;
+    }
+
+    .doctrine-ask-box button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 2.85rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: #35633c;
+        color: #f8fff2;
+        padding: 0 1rem;
+        font-weight: 900;
+        cursor: pointer;
+    }
+
+    .doctrine-ask-box button:disabled {
+        cursor: not-allowed;
+        opacity: 0.62;
+    }
+
+    .doctrine-ask-error {
+        margin: 0;
+        border-radius: 0.45rem;
+        background: rgba(163, 59, 43, 0.1);
+        color: #a33b2b;
+        padding: 0.7rem 0.85rem;
+        font-weight: 800;
+    }
+
+    .doctrine-suggestions {
+        display: grid;
+        gap: 0.55rem;
+    }
+
+    .doctrine-suggestions strong {
+        color: #315a37;
+        font-size: 0.86rem;
+    }
+
+    .doctrine-suggestions button {
+        justify-content: flex-start;
+        min-height: auto;
+        border: 1px solid rgba(53, 99, 60, 0.16);
+        background: rgba(255, 255, 255, 0.72);
+        color: #315a37;
+        padding: 0.65rem 0.8rem;
+        text-align: left;
     }
 
     .doctrine-overview span,
@@ -1060,6 +1159,7 @@
 
     .settings-shell.theme-night .doctrine-denominations button,
     .settings-shell.theme-night .doctrine-overview,
+    .settings-shell.theme-night .doctrine-ask-box,
     .settings-shell.theme-night .doctrine-topic-card,
     .settings-shell.theme-night .doctrine-answer-panel {
         border-color: rgba(221, 192, 139, 0.16);
@@ -1074,6 +1174,7 @@
     }
 
     .settings-shell.theme-night .doctrine-overview h2,
+    .settings-shell.theme-night .doctrine-ask-box h2,
     .settings-shell.theme-night .doctrine-topic-card header span,
     .settings-shell.theme-night .doctrine-answer-panel h2,
     .settings-shell.theme-night .doctrine-references strong {
@@ -1089,6 +1190,8 @@
     }
 
     .settings-shell.theme-night .doctrine-search,
+    .settings-shell.theme-night .doctrine-ask-box input,
+    .settings-shell.theme-night .doctrine-suggestions button,
     .settings-shell.theme-night .doctrine-question-list button,
     .settings-shell.theme-night .doctrine-references {
         border-color: rgba(221, 192, 139, 0.16);
@@ -1098,6 +1201,14 @@
 
     .settings-shell.theme-night .doctrine-search input {
         color: #f2e8d5;
+    }
+
+    .settings-shell.theme-night .doctrine-ask-box input {
+        color: #f2e8d5;
+    }
+
+    .settings-shell.theme-night .doctrine-suggestions strong {
+        color: #d9efc7;
     }
 
     .settings-shell.theme-night .doctrine-question-list button.selected,
@@ -2132,8 +2243,17 @@
 
         .doctrine-overview,
         .doctrine-topic-card,
+        .doctrine-ask-box,
         .doctrine-answer-panel {
             padding: 1rem;
+        }
+
+        .doctrine-ask-box form {
+            grid-template-columns: 1fr;
+        }
+
+        .doctrine-ask-box button {
+            width: 100%;
         }
 
         .bible-sidebar {

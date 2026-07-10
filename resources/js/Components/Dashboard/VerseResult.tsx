@@ -37,7 +37,7 @@ export function VerseResult({ result, onSaveNote, onToggleFavorite, onOpenRefere
             await onSaveNote(result.id, body);
             setNoteStatus('Nota salva');
         } catch (error) {
-            setNoteStatus(error instanceof Error ? error.message : 'Nao foi possivel salvar a nota.');
+            setNoteStatus(error instanceof Error ? error.message : 'Não foi possível salvar a nota.');
         } finally {
             setSaving(false);
         }
@@ -52,7 +52,7 @@ export function VerseResult({ result, onSaveNote, onToggleFavorite, onOpenRefere
             setFavorited(nextFavorited);
             setFavoriteStatus(nextFavorited ? 'Adicionado aos favoritos' : 'Removido dos favoritos');
         } catch (error) {
-            setFavoriteStatus(error instanceof Error ? error.message : 'Nao foi possivel atualizar o favorito.');
+            setFavoriteStatus(error instanceof Error ? error.message : 'Não foi possível atualizar o favorito.');
         } finally {
             setFavoriteLoading(false);
         }
@@ -90,7 +90,7 @@ export function VerseResult({ result, onSaveNote, onToggleFavorite, onOpenRefere
                 <div className="mt-4 rounded-md border border-[#e4e2da] bg-[#fafaf7] p-3">
                     <div className="flex items-center gap-2 text-sm font-semibold text-[#111827]">
                         <GitBranch className="h-4 w-4 text-[#2f5d3a]" />
-                        Referencias relacionadas
+                        Referências relacionadas
                     </div>
                     <div className="mt-3 grid gap-2">
                         {result.crossReferences.map((reference) => (

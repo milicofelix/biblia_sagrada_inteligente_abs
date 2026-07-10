@@ -44,17 +44,17 @@ export default function Settings({ stats, settings, translations }: SettingsProp
     }
 
     function navigate(label: string) {
-        if (label === 'Configuracoes') {
+        if (label === 'Configurações') {
             return;
         }
 
-        if (label === 'Diario de Cultos') {
+        if (label === 'Diário de Cultos') {
             router.get('/diario-cultos');
 
             return;
         }
 
-        if (label === 'Doutrinas e Costumes') {
+        if (label === 'Doutrinas') {
             router.get('/doutrinas-costumes');
 
             return;
@@ -65,20 +65,20 @@ export default function Settings({ stats, settings, translations }: SettingsProp
 
     return (
         <>
-            <Head title="Configuracoes" />
+            <Head title="Configurações" />
             <main className={`settings-shell ${form.data.theme === 'night' ? 'theme-night' : ''}`}>
-                <DashboardSidebar stats={stats} activeLabel="Configuracoes" onNavigate={navigate} />
+                <DashboardSidebar stats={stats} activeLabel="Configurações" onNavigate={navigate} />
 
                 <section className="settings-main">
                     <header className="settings-header">
                         <div>
                             <span>Conta pessoal</span>
-                            <h1>Configuracoes</h1>
-                            <p>{shared.auth?.user?.name ?? 'Leitor'}, personalize sua experiencia de leitura e estudo.</p>
+                            <h1>Configurações</h1>
+                            <p>{shared.auth?.user?.name ?? 'Leitor'}, personalize sua experiência de leitura e estudo.</p>
                         </div>
                         <button type="button" className="settings-back" onClick={() => router.get('/')}>
                             <BookOpen className="h-4 w-4" />
-                            Voltar para a Biblia
+                            Voltar para a Bíblia
                         </button>
                     </header>
 
@@ -88,7 +88,7 @@ export default function Settings({ stats, settings, translations }: SettingsProp
                                 <BookOpen className="h-5 w-5" />
                                 <div>
                                     <h2>Leitura</h2>
-                                    <p>Preferencias usadas ao abrir e pesquisar as Escrituras.</p>
+                                    <p>Preferências usadas ao abrir e pesquisar as Escrituras.</p>
                                 </div>
                             </div>
 
@@ -179,12 +179,12 @@ export default function Settings({ stats, settings, translations }: SettingsProp
                             {shared.flash?.status === 'settings-updated' && (
                                 <p>
                                     <Check className="h-4 w-4" />
-                                    Configuracoes salvas.
+                                    Configurações salvas.
                                 </p>
                             )}
                             <button type="submit" disabled={form.processing}>
                                 <Save className="h-4 w-4" />
-                                {form.processing ? 'Salvando...' : 'Salvar configuracoes'}
+                                {form.processing ? 'Salvando...' : 'Salvar configurações'}
                             </button>
                         </footer>
                     </form>

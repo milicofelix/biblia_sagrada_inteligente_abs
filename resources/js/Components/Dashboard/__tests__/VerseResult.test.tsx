@@ -94,7 +94,7 @@ describe('VerseResult', () => {
 
         await user.click(screen.getByRole('button', { name: /Romanos 5:8/i }));
 
-        expect(screen.getByText('Referencias relacionadas')).toBeInTheDocument();
+        expect(screen.getByText('Referências relacionadas')).toBeInTheDocument();
         expect(onOpenReference).toHaveBeenCalledWith('Romanos 5:8');
     });
 });

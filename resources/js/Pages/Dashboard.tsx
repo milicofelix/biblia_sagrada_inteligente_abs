@@ -53,7 +53,7 @@ const agents = [
     {
         name: 'Cronologia',
         icon: CalendarDays,
-        description: 'Posiciona eventos na narrativa biblica de forma progressiva.',
+        description: 'Posiciona eventos na narrativa bíblica de forma progressiva.',
         status: 'Preparado',
     },
     {
@@ -67,7 +67,7 @@ const agents = [
 const tabs = [
     { name: 'IA Explica', icon: Brain, agent: 'theologian' },
     { name: 'Contexto', icon: BookOpen, agent: 'theologian' },
-    { name: 'Referencias', icon: GitBranch, agent: 'biblical_connections' },
+    { name: 'Referências', icon: GitBranch, agent: 'biblical_connections' },
     { name: 'Aplicacao', icon: ListChecks, agent: 'practical_application' },
     { name: 'Cronologia', icon: CalendarDays, agent: 'chronology' },
     { name: 'Estudos', icon: NotebookPen, agent: 'study' },
@@ -88,7 +88,7 @@ export default function Dashboard({
     const [reference, setReference] = useState(initialReference);
     const [activeTab, setActiveTab] = useState(tabs[0].name);
     const [statsState, setStatsState] = useState(stats);
-    const [aiQuestion, setAiQuestion] = useState('Estou desanimado, existe algo na Biblia sobre perseveranca?');
+    const [aiQuestion, setAiQuestion] = useState('Estou desanimado, existe algo na Bíblia sobre perseverança?');
     const [aiAnswer, setAiAnswer] = useState(null);
     const [answerHistory, setAnswerHistory] = useState(recentAnswers);
     const [noteHistory, setNoteHistory] = useState(recentNotes);
@@ -96,7 +96,7 @@ export default function Dashboard({
     const [readingPlan, setReadingPlan] = useState<ReadingPlan | null>(activeReadingPlan);
     const [selectedVerseId, setSelectedVerseId] = useState<number | null>(null);
     const [favoriteOverrides, setFavoriteOverrides] = useState<Record<number, boolean>>({});
-    const [activeNav, setActiveNav] = useState('Biblia');
+    const [activeNav, setActiveNav] = useState('Bíblia');
     const [copyStatus, setCopyStatus] = useState('');
     const [aiError, setAiError] = useState('');
     const [aiLoading, setAiLoading] = useState(false);
@@ -156,7 +156,7 @@ export default function Dashboard({
         setAiLoading(false);
 
         if (!response.ok) {
-            setAiError(data.message ?? 'Nao foi possivel consultar os agentes agora.');
+            setAiError(data.message ?? 'Não foi possível consultar os agentes agora.');
             setAiLoading(false);
             return;
         }
@@ -190,7 +190,7 @@ export default function Dashboard({
         const data = await response.json().catch(() => ({}));
 
         if (!response.ok) {
-            throw new Error(data.message ?? 'Nao foi possivel salvar a nota.');
+            throw new Error(data.message ?? 'Não foi possível salvar a nota.');
         }
 
         setStatsState((current) => ({
@@ -218,7 +218,7 @@ export default function Dashboard({
         const data = await response.json().catch(() => ({}));
 
         if (!response.ok) {
-            throw new Error(data.message ?? 'Nao foi possivel atualizar o favorito.');
+            throw new Error(data.message ?? 'Não foi possível atualizar o favorito.');
         }
 
         setStatsState((current) => ({
@@ -259,7 +259,7 @@ export default function Dashboard({
         const data = await response.json().catch(() => ({}));
 
         if (!response.ok) {
-            throw new Error(data.message ?? 'Nao foi possivel concluir a leitura.');
+            throw new Error(data.message ?? 'Não foi possível concluir a leitura.');
         }
 
         setReadingPlan(data.plan);
@@ -296,19 +296,19 @@ export default function Dashboard({
         setActiveNav(label);
 
         const actions: Record<string, () => void> = {
-            Inicio: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
-            Biblia: () => scrollToPanel('bible-reader'),
+            Início: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+            Bíblia: () => scrollToPanel('bible-reader'),
             Estudos: () => {
                 setActiveTab('Estudos');
                 scrollToPanel('ai-study-card');
             },
             'Planos de Leitura': () => scrollToPanel('reading-plan-card'),
-            'Diario de Cultos': () => window.location.assign('/diario-cultos'),
-            'Doutrinas e Costumes': () => window.location.assign('/doutrinas-costumes'),
+            'Diário de Cultos': () => window.location.assign('/diario-cultos'),
+            Doutrinas: () => window.location.assign('/doutrinas-costumes'),
             Favoritos: () => scrollToPanel('favorites-card'),
-            Anotacoes: () => scrollToPanel('notes-card'),
-            Historico: () => scrollToPanel('history-card'),
-            Configuracoes: () => window.location.assign('/configuracoes'),
+            Anotações: () => scrollToPanel('notes-card'),
+            Histórico: () => scrollToPanel('history-card'),
+            Configurações: () => window.location.assign('/configuracoes'),
         };
 
         actions[label]?.();
@@ -340,7 +340,7 @@ export default function Dashboard({
             await navigator.clipboard.writeText(text);
             setCopyStatus('Copiado');
         } catch (error) {
-            setCopyStatus('Nao foi possivel copiar');
+            setCopyStatus('Não foi possível copiar');
         }
     }
 
@@ -374,7 +374,7 @@ export default function Dashboard({
             const data = await response.json().catch(() => ({}));
 
             if (!response.ok || !data.answer) {
-                setAiError('Nao foi possivel acompanhar este estudo agora. Recarregue a pagina em alguns instantes.');
+                setAiError('Não foi possível acompanhar este estudo agora. Recarregue a página em alguns instantes.');
                 setAiLoading(false);
                 return;
             }
@@ -392,7 +392,7 @@ export default function Dashboard({
             }
 
             if (data.answer.status === 'failed') {
-                setAiError(data.answer.error ?? 'Nao foi possivel consultar os agentes agora.');
+                setAiError(data.answer.error ?? 'Não foi possível consultar os agentes agora.');
                 setAiLoading(false);
                 return;
             }
@@ -454,7 +454,7 @@ export default function Dashboard({
 
                                         <SpeechPlayer
                                             title="Ouvir capitulo"
-                                            description="Leitura dos versiculos encontrados."
+                                            description="Leitura dos versículos encontrados."
                                             items={search.results.map((result) => ({
                                                 reference: result.reference,
                                                 text: result.text,
@@ -753,7 +753,7 @@ function PodcastAudioPanel({ episode = null, hasAnswer = false, loading = false 
 
             {history.length > 0 && (
                 <div className="mt-4 rounded-md border border-[#e5e7eb] bg-white p-3">
-                    <p className="text-sm font-semibold text-[#111827]">Historico local de escuta</p>
+                    <p className="text-sm font-semibold text-[#111827]">Histórico local de escuta</p>
                     <div className="mt-2 space-y-2">
                         {history.map((item) => (
                             <div key={`${item.title}-${item.listenedAt}`} className="text-sm leading-5 text-[#4b5563]">
@@ -793,7 +793,7 @@ function buildPodcastEpisode({ reference = '', items = [], answer = null }) {
     return {
         title,
         reference: reference || readableItems[0]?.reference || 'Estudo biblico',
-        description: 'Episodio montado automaticamente com a pergunta, a passagem biblica e os blocos gerados pelos agentes IA.',
+        description: 'Episódio montado automaticamente com a pergunta, a passagem bíblica e os blocos gerados pelos agentes IA.',
         durationLabel,
         items: readableItems,
         script,
@@ -846,7 +846,7 @@ function buildDevotionalAudioItems({ reference = '', searchResults = [], answer 
 
 function SpeechPlayer({
     title = 'Leitor com audio do navegador',
-    description = 'Use para ouvir este conteudo sem depender de API paga.',
+    description = 'Use para ouvir este conteúdo sem depender de API paga.',
     items = [],
     emptyMessage = 'Nenhum texto disponivel para leitura.',
     compact = false,
@@ -997,7 +997,7 @@ function SpeechPlayer({
     if (!supported) {
         return (
             <div className="rounded-md border border-[#fee2e2] bg-[#fef2f2] p-4 text-sm leading-6 text-[#991b1b]">
-                Este navegador nao disponibilizou leitura por voz nativa. Tente Chrome, Edge ou Safari atualizado.
+                Este navegador não disponibilizou leitura por voz nativa. Tente Chrome, Edge ou Safari atualizado.
             </div>
         );
     }
@@ -1150,15 +1150,15 @@ function StudyPanel({ title, section, answer, loading, loadingStep, timeline = n
                 <h3 className="text-sm font-semibold text-[#111827]">{title}</h3>
                 {section.status === 'failed' && (
                     <p className="mt-3 rounded-md bg-[#fef2f2] px-3 py-2 text-sm leading-5 text-[#b91c1c]">
-                        Esta secao falhou nesta tentativa, mas o restante do estudo foi preservado.
+                        Esta seção falhou nesta tentativa, mas o restante do estudo foi preservado.
                     </p>
                 )}
                 <div className="mt-4">
                     <SpeechPlayer
                         title={`Ouvir ${title}`}
-                        description={`Use para ouvir a secao ${title} gerada pelos agentes IA.`}
+                        description={`Use para ouvir a seção ${title} gerada pelos agentes IA.`}
                         items={[{ reference: title, text: section.text }]}
-                        emptyMessage="Esta secao ainda nao tem texto para leitura."
+                        emptyMessage="Esta seção ainda não tem texto para leitura."
                         compact
                     />
                 </div>
@@ -1188,7 +1188,7 @@ function StudyPanel({ title, section, answer, loading, loadingStep, timeline = n
                 <h3 className="text-sm font-semibold text-[#111827]">{title}</h3>
                 {title === 'Cronologia' && <ChronologyContext timeline={timeline} reference={reference} />}
                 <p className="mt-3 text-sm leading-6 text-[#4b5563]">
-                    Este agente ainda nao retornou conteudo para esta pergunta.
+                    Este agente ainda não retornou conteúdo para esta pergunta.
                 </p>
             </div>
         );

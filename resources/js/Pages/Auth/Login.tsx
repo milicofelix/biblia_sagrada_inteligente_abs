@@ -60,7 +60,7 @@ export default function Login({ dailyPsalm }: LoginProps) {
                     </button>
 
                     <p className="auth-switch">
-                        Ainda nao possui uma conta? <Link href="/cadastro">Criar conta</Link>
+                        Ainda não possui uma conta? <Link href="/cadastro">Criar conta</Link>
                     </p>
                 </form>
             </AuthShell>

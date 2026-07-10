@@ -19,7 +19,7 @@ describe('LibraryCards', () => {
 
         await user.click(screen.getByRole('button', { name: /Como estudar perseveranca/i }));
 
-        expect(screen.getByText('Historico')).toBeInTheDocument();
+        expect(screen.getByText('Histórico')).toBeInTheDocument();
         expect(onOpenAnswer).toHaveBeenCalledWith(answer);
     });
 

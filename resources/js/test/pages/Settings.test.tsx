@@ -33,7 +33,7 @@ vi.mock('@inertiajs/react', () => ({
 }));
 
 describe('Settings', () => {
-    it('exibe preferencias reais e permite salvar', async () => {
+    it('exibe preferências reais e permite salvar', async () => {
         const user = userEvent.setup();
 
         render(
@@ -51,12 +51,12 @@ describe('Settings', () => {
             />,
         );
 
-        expect(screen.getByRole('heading', { name: 'Configuracoes' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Configurações' })).toBeInTheDocument();
         expect(screen.getByDisplayValue('Joao 3:16')).toBeInTheDocument();
         expect(screen.getByRole('option', { name: 'Joao Ferreira de Almeida (JFA)' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Noturno' })).toBeInTheDocument();
 
-        await user.click(screen.getByRole('button', { name: 'Salvar configuracoes' }));
+        await user.click(screen.getByRole('button', { name: 'Salvar configurações' }));
 
         expect(patch).toHaveBeenCalledWith('/configuracoes', { preserveScroll: true });
     });

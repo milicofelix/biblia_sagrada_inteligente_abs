@@ -34,7 +34,7 @@ export function HistoryCard({ answers, onOpenAnswer }: HistoryCardProps) {
         <div id="history-card" className="library-card compact-list-card">
             <div className="card-title-icon">
                 <Clock3 className="h-5 w-5" />
-                <h2>Historico</h2>
+                <h2>Histórico</h2>
             </div>
             {answers.length > 0 ? (
                 <div className="compact-list">
@@ -92,7 +92,7 @@ export function FavoritesCard({ favorites, onOpenFavorite }: FavoritesCardProps)
                     ))}
                 </div>
             ) : (
-                <p className="muted-card-text">Seus versiculos favoritos aparecerao aqui.</p>
+                <p className="muted-card-text">Seus versículos favoritos aparecerão aqui.</p>
             )}
         </div>
     );
@@ -112,7 +112,7 @@ export function DailyVerseCard({ verse, onOpenVerse }: DailyVerseCardProps) {
                     {verse.translation && <small>{verse.translation}</small>}
                 </button>
             ) : (
-                <p className="muted-card-text">Importe uma Biblia para exibir o versiculo do dia.</p>
+                <p className="muted-card-text">Importe uma Bíblia para exibir o versículo do dia.</p>
             )}
         </div>
     );
@@ -134,7 +134,7 @@ export function ReadingPlanCard({ plan, onCompleteDay }: ReadingPlanCardProps) {
             await onCompleteDay(plan.currentDay.id);
             setStatus('Leitura concluida');
         } catch (error) {
-            setStatus(error instanceof Error ? error.message : 'Nao foi possivel concluir a leitura.');
+            setStatus(error instanceof Error ? error.message : 'Não foi possível concluir a leitura.');
         } finally {
             setLoading(false);
         }
@@ -147,7 +147,7 @@ export function ReadingPlanCard({ plan, onCompleteDay }: ReadingPlanCardProps) {
                     <CalendarDays className="h-5 w-5" />
                     <h2>Plano de Leitura</h2>
                 </div>
-                <p>Importe uma Biblia para montar o plano do Novo Testamento.</p>
+                <p>Importe uma Bíblia para montar o plano do Novo Testamento.</p>
             </div>
         );
     }
