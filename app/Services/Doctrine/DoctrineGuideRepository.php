@@ -55,6 +55,75 @@ class DoctrineGuideRepository
     /**
      * @return array<int, array<string, mixed>>
      */
+    public function comparisonTopics(): array
+    {
+        return [
+            [
+                'slug' => 'hinos',
+                'title' => 'Pedido de hinos',
+                'summary' => 'Compara como a participação musical é entendida no culto e qual o nível de orientação disponível na base.',
+                'positions' => [
+                    $this->curatedComparisonPosition(
+                        'Congregação Cristã',
+                        'Em muitas congregações, a pessoa fica de pé, informa o número do hino e aguarda a confirmação do ancião ou cooperador antes de se sentar.',
+                        'Etiqueta de culto',
+                        ['1 Coríntios 14:40', 'Salmos 100:2'],
+                    ),
+                    $this->pendingComparisonPosition('Igreja Católica'),
+                    $this->pendingComparisonPosition('Assembleia de Deus'),
+                ],
+            ],
+            [
+                'slug' => 'veu',
+                'title' => 'Uso do véu',
+                'summary' => 'Compara se o tema está tratado como base bíblica, costume, tradição ou conteúdo ainda pendente.',
+                'positions' => [
+                    $this->curatedComparisonPosition(
+                        'Congregação Cristã',
+                        'A prática é associada ao ensino de 1 Coríntios 11 e entendida como reverência durante oração e culto, com variações de orientação local.',
+                        'Base bíblica e costume',
+                        ['1 Coríntios 11:5-6', '1 Coríntios 11:13'],
+                    ),
+                    $this->pendingComparisonPosition('Igreja Católica'),
+                    $this->pendingComparisonPosition('Assembleia de Deus'),
+                ],
+            ],
+            [
+                'slug' => 'vestimenta',
+                'title' => 'Vestimenta e aparência',
+                'summary' => 'Compara a forma como sobriedade, apresentação e costumes locais aparecem na base curada.',
+                'positions' => [
+                    $this->curatedComparisonPosition(
+                        'Congregação Cristã',
+                        'Terno e orientações de aparência aparecem como tradição/costume ligado à sobriedade e reverência, não como mandamento bíblico universal.',
+                        'Tradição denominacional e costume local',
+                        ['Romanos 12:1', '1 Timóteo 2:9', '1 Samuel 16:7'],
+                    ),
+                    $this->pendingComparisonPosition('Igreja Católica'),
+                    $this->pendingComparisonPosition('Assembleia de Deus'),
+                ],
+            ],
+            [
+                'slug' => 'ministerio',
+                'title' => 'Ministério e condução do culto',
+                'summary' => 'Compara papéis ministeriais e organização do culto quando há base validada.',
+                'positions' => [
+                    $this->curatedComparisonPosition(
+                        'Congregação Cristã',
+                        'O ancião é apresentado como figura de cuidado espiritual, condução da palavra e responsabilidades ministeriais dentro da estrutura denominacional.',
+                        'Tradição denominacional',
+                        ['1 Pedro 5:1-3', 'Atos 20:28'],
+                    ),
+                    $this->pendingComparisonPosition('Igreja Católica'),
+                    $this->pendingComparisonPosition('Assembleia de Deus'),
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     private function congregacaoCristaTopics(): array
     {
         return $this->withEditorialMetadata([
@@ -219,5 +288,36 @@ class DoctrineGuideRepository
             'costume_local' => 'Resposta marcada como costume local: pode variar conforme orientação da comum congregação.',
             default => 'Resposta em revisão editorial.',
         };
+    }
+
+    /**
+     * @param  array<int, string>  $references
+     * @return array<string, mixed>
+     */
+    private function curatedComparisonPosition(string $denomination, string $stance, string $classification, array $references): array
+    {
+        return [
+            'denomination' => $denomination,
+            'status' => 'Curado',
+            'classification' => $classification,
+            'stance' => $stance,
+            'references' => $references,
+            'reviewNote' => 'Comparação baseada na base curada da denominação e sujeita a revisão editorial.',
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function pendingComparisonPosition(string $denomination): array
+    {
+        return [
+            'denomination' => $denomination,
+            'status' => 'Pendente',
+            'classification' => 'Pendente de curadoria',
+            'stance' => 'Ainda não há base revisada suficiente para comparar este tema com segurança nesta denominação.',
+            'references' => [],
+            'reviewNote' => 'Conteúdo reservado para a fase de curadoria específica desta denominação.',
+        ];
     }
 }

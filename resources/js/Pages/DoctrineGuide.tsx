@@ -9,8 +9,9 @@ import type { DoctrineAskResult } from '../Components/Doctrine/DoctrineAskBox';
 import { DoctrineAnswerPanel } from '../Components/Doctrine/DoctrineAnswerPanel';
 import { DoctrineAiInsight } from '../Components/Doctrine/DoctrineAiInsight';
 import type { DoctrineAiAnswer } from '../Components/Doctrine/DoctrineAiInsight';
+import { DoctrineComparison } from '../Components/Doctrine/DoctrineComparison';
 import { DoctrineTopicList } from '../Components/Doctrine/DoctrineTopicList';
-import type { DenominationGuide, DoctrineQuestion } from '../Components/Doctrine/types';
+import type { DenominationGuide, DoctrineComparisonTopic, DoctrineQuestion } from '../Components/Doctrine/types';
 import type { AuthUser, DashboardSettings, DashboardStats } from '../types/dashboard';
 
 type DoctrineGuideProps = {
@@ -18,13 +19,14 @@ type DoctrineGuideProps = {
     settings?: DashboardSettings;
     denominations: DenominationGuide[];
     featuredQuestions: DoctrineQuestion[];
+    comparisonTopics: DoctrineComparisonTopic[];
 };
 
 type SharedProps = {
     auth?: { user?: AuthUser };
 };
 
-export default function DoctrineGuide({ stats, settings = {}, denominations, featuredQuestions }: DoctrineGuideProps) {
+export default function DoctrineGuide({ stats, settings = {}, denominations, featuredQuestions, comparisonTopics }: DoctrineGuideProps) {
     const shared = usePage<SharedProps>().props;
     const firstAvailable = denominations.find((denomination) => denomination.topics.length > 0);
     const [selectedSlug, setSelectedSlug] = useState(firstAvailable?.slug ?? denominations[0]?.slug ?? '');
@@ -236,6 +238,8 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
                             setAiError(null);
                         }}
                     />
+
+                    <DoctrineComparison topics={comparisonTopics} />
 
                     <section className="doctrine-content">
                         <DoctrineTopicList

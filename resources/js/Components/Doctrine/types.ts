@@ -33,3 +33,19 @@ export type DenominationGuide = {
     lastReviewedAt?: string | null;
     topics: DoctrineTopic[];
 };
+
+export type DoctrineComparisonPosition = {
+    denomination: string;
+    status: string;
+    classification: string;
+    stance: string;
+    references: string[];
+    reviewNote: string;
+};
+
+export type DoctrineComparisonTopic = {
+    slug: string;
+    title: string;
+    summary: string;
+    positions: DoctrineComparisonPosition[];
+};

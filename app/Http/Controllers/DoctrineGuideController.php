@@ -26,6 +26,7 @@ class DoctrineGuideController extends Controller
             ],
             'denominations' => $repository->denominations(),
             'featuredQuestions' => $repository->featuredQuestions(),
+            'comparisonTopics' => $repository->comparisonTopics(),
         ]);
     }
 }

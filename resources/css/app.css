@@ -674,6 +674,7 @@
     .doctrine-denominations,
     .doctrine-overview,
     .doctrine-ask-box,
+    .doctrine-comparison,
     .doctrine-content {
         width: min(100%, 1120px);
         margin-inline: auto;
@@ -1137,6 +1138,132 @@
         font-weight: 800;
     }
 
+    .doctrine-comparison {
+        display: grid;
+        gap: 1rem;
+        border: 1px solid rgba(129, 91, 44, 0.18);
+        border-radius: 0.55rem;
+        background: rgba(255, 251, 244, 0.78);
+        box-shadow: 0 20px 45px rgba(81, 53, 21, 0.08);
+        padding: 1.25rem;
+    }
+
+    .doctrine-comparison header {
+        display: grid;
+        gap: 0.35rem;
+    }
+
+    .doctrine-comparison header span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: #8a6117;
+        font-size: 0.76rem;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .doctrine-comparison h2,
+    .doctrine-comparison h3 {
+        margin: 0;
+        color: #302116;
+        font-family: Georgia, Cambria, 'Times New Roman', serif;
+    }
+
+    .doctrine-comparison header p,
+    .doctrine-comparison article p,
+    .doctrine-comparison article small {
+        margin: 0;
+        color: #73583a;
+        line-height: 1.6;
+    }
+
+    .doctrine-comparison-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+    }
+
+    .doctrine-comparison-tabs button {
+        border: 1px solid rgba(129, 91, 44, 0.16);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.56);
+        color: #5d4226;
+        padding: 0.55rem 0.8rem;
+        font-size: 0.78rem;
+        font-weight: 900;
+        cursor: pointer;
+    }
+
+    .doctrine-comparison-tabs button.selected {
+        border-color: rgba(53, 99, 60, 0.28);
+        background: rgba(53, 99, 60, 0.12);
+        color: #35633c;
+    }
+
+    .doctrine-comparison-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+    }
+
+    .doctrine-comparison article {
+        display: grid;
+        gap: 0.7rem;
+        border: 1px solid rgba(129, 91, 44, 0.16);
+        border-radius: 0.55rem;
+        background: rgba(255, 255, 255, 0.5);
+        padding: 1rem;
+    }
+
+    .doctrine-comparison article > div {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.8rem;
+    }
+
+    .doctrine-comparison article span {
+        border-radius: 999px;
+        background: rgba(129, 91, 44, 0.1);
+        color: #6b4a20;
+        padding: 0.28rem 0.6rem;
+        font-size: 0.72rem;
+        font-weight: 900;
+    }
+
+    .doctrine-comparison article.is-curated span {
+        background: rgba(53, 99, 60, 0.12);
+        color: #35633c;
+    }
+
+    .doctrine-comparison article.is-pending {
+        opacity: 0.78;
+    }
+
+    .doctrine-comparison article strong {
+        color: #5d3b13;
+        font-size: 0.82rem;
+    }
+
+    .doctrine-comparison article ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .doctrine-comparison article li {
+        border-radius: 999px;
+        background: rgba(168, 121, 39, 0.12);
+        color: #6b4a20;
+        padding: 0.28rem 0.55rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+    }
+
     .bible-shell {
         min-height: 100vh;
         display: grid;
@@ -1298,6 +1425,7 @@
     .settings-shell.theme-night .doctrine-denominations button,
     .settings-shell.theme-night .doctrine-overview,
     .settings-shell.theme-night .doctrine-ask-box,
+    .settings-shell.theme-night .doctrine-comparison,
     .settings-shell.theme-night .doctrine-topic-card,
     .settings-shell.theme-night .doctrine-answer-panel,
     .settings-shell.theme-night .doctrine-ai-insight {
@@ -1314,6 +1442,9 @@
 
     .settings-shell.theme-night .doctrine-overview h2,
     .settings-shell.theme-night .doctrine-ask-box h2,
+    .settings-shell.theme-night .doctrine-comparison h2,
+    .settings-shell.theme-night .doctrine-comparison h3,
+    .settings-shell.theme-night .doctrine-comparison article strong,
     .settings-shell.theme-night .doctrine-topic-card header span,
     .settings-shell.theme-night .doctrine-answer-panel h2,
     .settings-shell.theme-night .doctrine-references strong,
@@ -1331,6 +1462,9 @@
     .settings-shell.theme-night .doctrine-ai-placeholder,
     .settings-shell.theme-night .doctrine-ai-answer p,
     .settings-shell.theme-night .doctrine-ai-answer small,
+    .settings-shell.theme-night .doctrine-comparison header p,
+    .settings-shell.theme-night .doctrine-comparison article p,
+    .settings-shell.theme-night .doctrine-comparison article small,
     .settings-shell.theme-night .doctrine-denominations small {
         color: #b8aa91;
     }
@@ -1343,6 +1477,8 @@
     .settings-shell.theme-night .doctrine-search,
     .settings-shell.theme-night .doctrine-ask-box input,
     .settings-shell.theme-night .doctrine-suggestions button,
+    .settings-shell.theme-night .doctrine-comparison-tabs button,
+    .settings-shell.theme-night .doctrine-comparison article,
     .settings-shell.theme-night .doctrine-question-list button,
     .settings-shell.theme-night .doctrine-references,
     .settings-shell.theme-night .doctrine-editorial {
@@ -2229,6 +2365,7 @@
 
         .doctrine-denominations,
         .doctrine-overview,
+        .doctrine-comparison-grid,
         .doctrine-content {
             grid-template-columns: 1fr;
         }
@@ -2397,9 +2534,14 @@
         .doctrine-overview,
         .doctrine-topic-card,
         .doctrine-ask-box,
+        .doctrine-comparison,
         .doctrine-ai-insight,
         .doctrine-answer-panel {
             padding: 1rem;
+        }
+
+        .doctrine-comparison article > div {
+            display: grid;
         }
 
         .doctrine-ai-insight header {

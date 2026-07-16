@@ -84,6 +84,47 @@ const denominations = [
     },
 ];
 
+const comparisonTopics = [
+    {
+        slug: 'hinos',
+        title: 'Pedido de hinos',
+        summary: 'Compara a participação musical no culto.',
+        positions: [
+            {
+                denomination: 'Congregação Cristã',
+                status: 'Curado',
+                classification: 'Etiqueta de culto',
+                stance: 'A pessoa fica de pé, informa o número do hino e aguarda confirmação.',
+                references: ['1 Coríntios 14:40'],
+                reviewNote: 'Comparação baseada na base curada.',
+            },
+            {
+                denomination: 'Igreja Católica',
+                status: 'Pendente',
+                classification: 'Pendente de curadoria',
+                stance: 'Ainda não há base revisada suficiente para comparar este tema com segurança nesta denominação.',
+                references: [],
+                reviewNote: 'Conteúdo reservado para curadoria.',
+            },
+        ],
+    },
+    {
+        slug: 'vestimenta',
+        title: 'Vestimenta e aparência',
+        summary: 'Compara costumes ligados a vestimenta.',
+        positions: [
+            {
+                denomination: 'Congregação Cristã',
+                status: 'Curado',
+                classification: 'Tradição denominacional e costume local',
+                stance: 'Terno e aparência aparecem como tradição/costume, não como mandamento universal.',
+                references: ['Romanos 12:1'],
+                reviewNote: 'Comparação baseada na base curada.',
+            },
+        ],
+    },
+];
+
 describe('DoctrineGuide', () => {
     beforeEach(() => {
         vi.restoreAllMocks();
@@ -98,6 +139,7 @@ describe('DoctrineGuide', () => {
                 settings={{ theme: 'light' }}
                 denominations={denominations}
                 featuredQuestions={[denominations[0].topics[0].questions[0]]}
+                comparisonTopics={comparisonTopics}
             />,
         );
 
@@ -106,6 +148,8 @@ describe('DoctrineGuide', () => {
         expect(screen.getByText('A pessoa fica de pé, fala o número do hino e aguarda a confirmação.')).toBeInTheDocument();
         expect(screen.getByText('Fontes e revisão')).toBeInTheDocument();
         expect(screen.getByText('Curadoria denominacional')).toBeInTheDocument();
+        expect(screen.getByText('Comparação entre denominações')).toBeInTheDocument();
+        expect(screen.getByText('Pendente de curadoria')).toBeInTheDocument();
 
         await user.type(screen.getByPlaceholderText('Buscar por véu, hino, terno, barba...'), 'terno');
         await user.click(screen.getByRole('button', { name: /Por que muitos homens usam terno/i }));
@@ -123,6 +167,7 @@ describe('DoctrineGuide', () => {
                 settings={{ theme: 'light' }}
                 denominations={denominations}
                 featuredQuestions={[denominations[0].topics[0].questions[0]]}
+                comparisonTopics={comparisonTopics}
             />,
         );
 
@@ -156,6 +201,7 @@ describe('DoctrineGuide', () => {
                 settings={{ theme: 'light' }}
                 denominations={denominations}
                 featuredQuestions={[denominations[0].topics[0].questions[0]]}
+                comparisonTopics={comparisonTopics}
             />,
         );
 
@@ -187,6 +233,7 @@ describe('DoctrineGuide', () => {
                 settings={{ theme: 'light' }}
                 denominations={denominations}
                 featuredQuestions={[denominations[0].topics[0].questions[0]]}
+                comparisonTopics={comparisonTopics}
             />,
         );
 
@@ -201,5 +248,24 @@ describe('DoctrineGuide', () => {
         );
         expect(await screen.findByText('Esta prática deve ser entendida como costume local e expressão de reverência.')).toBeInTheDocument();
         expect(screen.getByText('Confiança da correspondência curada: 84%')).toBeInTheDocument();
+    });
+
+    it('permite alternar o tema comparado entre denominações', async () => {
+        const user = userEvent.setup();
+
+        render(
+            <DoctrineGuide
+                stats={{ verses: 31098 }}
+                settings={{ theme: 'light' }}
+                denominations={denominations}
+                featuredQuestions={[denominations[0].topics[0].questions[0]]}
+                comparisonTopics={comparisonTopics}
+            />,
+        );
+
+        await user.click(screen.getByRole('button', { name: 'Vestimenta e aparência' }));
+
+        expect(screen.getByText('Compara costumes ligados a vestimenta.')).toBeInTheDocument();
+        expect(screen.getByText('Terno e aparência aparecem como tradição/costume, não como mandamento universal.')).toBeInTheDocument();
     });
 });

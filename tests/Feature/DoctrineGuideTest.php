@@ -29,6 +29,10 @@ class DoctrineGuideTest extends TestCase
                 ->where('denominations.0.topics.2.questions.0.classification', 'base_biblica')
                 ->where('denominations.0.topics.2.questions.0.reviewStatus', 'Revisão inicial')
                 ->where('denominations.0.topics.2.questions.0.sources.0.label', 'Referências bíblicas relacionadas')
+                ->has('comparisonTopics', 4)
+                ->where('comparisonTopics.0.title', 'Pedido de hinos')
+                ->where('comparisonTopics.0.positions.0.status', 'Curado')
+                ->where('comparisonTopics.0.positions.1.status', 'Pendente')
                 ->has('featuredQuestions', 6));
     }
 
