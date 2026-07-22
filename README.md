@@ -89,6 +89,8 @@ docker compose exec -T app composer test
 
 As evidencias da ultima rodada oficial ficam registradas em [docs/validations.md](docs/validations.md).
 
+O mapa tecnico de rotas, models, migrations, jobs, policies e Docker fica em [docs/project-map.md](docs/project-map.md).
+
 Validacoes parciais usadas durante desenvolvimento podem ser feitas com filtros, por exemplo:
 
 ```bash
