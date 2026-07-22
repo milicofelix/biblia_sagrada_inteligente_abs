@@ -83,6 +83,7 @@ export default function Dashboard({
     activeReadingPlan = null,
     dailyVerse = null,
     settings = {},
+    notifications,
     auth,
 }: DashboardProps) {
     const [reference, setReference] = useState(initialReference);
@@ -425,6 +426,7 @@ export default function Dashboard({
                         onReferenceChange={setReference}
                         onSubmit={submit}
                         onReadingMode={() => scrollToPanel('bible-reader')}
+                        notifications={notifications}
                     />
 
                     <section className="study-canvas">

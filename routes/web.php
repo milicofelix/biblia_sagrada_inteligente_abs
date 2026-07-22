@@ -15,6 +15,7 @@ use App\Http\Controllers\Bible\ToggleVerseFavoriteController;
 use App\Http\Controllers\DoctrineAiAnswerController;
 use App\Http\Controllers\DoctrineGuideController;
 use App\Http\Controllers\DoctrineQuestionController;
+use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\WorshipJournalController;
 use App\Services\UserSettingsResolver;
@@ -43,6 +44,9 @@ Route::middleware('auth')->group(function (): void {
 
     Route::get('/configuracoes', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::patch('/configuracoes', [SettingsController::class, 'update'])->name('settings.update');
+
+    Route::get('/notificacoes', [NotificationsController::class, 'index'])->name('notifications.index');
+    Route::patch('/notificacoes/ler-todas', [NotificationsController::class, 'markAllAsRead'])->name('notifications.mark-all-read');
 
     Route::get('/diario-cultos', [WorshipJournalController::class, 'index'])->name('worship-journal.index');
     Route::post('/diario-cultos', [WorshipJournalController::class, 'store'])->name('worship-journal.store');

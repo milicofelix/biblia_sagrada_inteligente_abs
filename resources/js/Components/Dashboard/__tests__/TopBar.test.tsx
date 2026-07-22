@@ -5,12 +5,13 @@ import { vi } from 'vitest';
 
 import { TopBar } from '../TopBar';
 
-const { post } = vi.hoisted(() => ({
+const { get, post } = vi.hoisted(() => ({
+    get: vi.fn(),
     post: vi.fn(),
 }));
 
 vi.mock('@inertiajs/react', () => ({
-    router: { post },
+    router: { get, post },
 }));
 
 describe('TopBar', () => {
@@ -63,5 +64,24 @@ describe('TopBar', () => {
         await user.click(screen.getByRole('button', { name: 'Sair' }));
 
         expect(post).toHaveBeenCalledWith('/logout');
+    });
+
+    it('abre a central de notificações pelo sino', async () => {
+        const user = userEvent.setup();
+
+        render(
+            <TopBar
+                reference="Joao 3:16"
+                onReferenceChange={vi.fn()}
+                onSubmit={vi.fn((event) => event.preventDefault())}
+                notifications={{ unreadCount: 3, latest: [] }}
+            />,
+        );
+
+        expect(screen.getByText('3')).toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: 'Notificações' }));
+
+        expect(get).toHaveBeenCalledWith('/notificacoes');
     });
 });

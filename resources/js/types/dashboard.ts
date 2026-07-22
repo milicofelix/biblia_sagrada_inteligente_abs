@@ -7,6 +7,7 @@ export type DashboardStats = {
     favorites?: number;
     agentRuns?: number;
     worshipJournalEntries?: number;
+    notifications?: number;
 };
 
 export type VerseResultData = {
@@ -145,9 +146,26 @@ export type DashboardProps = {
     activeReadingPlan?: ReadingPlan | null;
     dailyVerse?: DailyVerse | null;
     settings?: DashboardSettings;
+    notifications?: NotificationSummary;
     auth?: {
         user: AuthUser;
     };
+};
+
+export type UserNotification = {
+    id: number;
+    type: string;
+    title: string;
+    body: string;
+    actionLabel?: string | null;
+    actionUrl?: string | null;
+    readAt?: string | null;
+    createdAt?: string | null;
+};
+
+export type NotificationSummary = {
+    unreadCount: number;
+    latest: UserNotification[];
 };
 
 export type PaginationMeta = {

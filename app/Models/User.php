@@ -62,6 +62,11 @@ class User extends Authenticatable
         return $this->hasMany(WorshipJournalEntry::class);
     }
 
+    public function userNotifications(): HasMany
+    {
+        return $this->hasMany(UserNotification::class);
+    }
+
     public function setting(): HasOne
     {
         return $this->hasOne(UserSetting::class);

@@ -17,6 +17,7 @@ use App\Models\Bible\WorshipJournalEntry;
 use App\Models\User;
 use App\Services\Bible\DailyVerseResolver;
 use App\Services\Bible\ReadingPlanBootstrapper;
+use App\Services\UserNotificationService;
 use App\Services\UserSettingsResolver;
 
 class DashboardProps
@@ -25,6 +26,10 @@ class DashboardProps
     {
         $settings = app(UserSettingsResolver::class)->forUser($user);
         $translationId = app(UserSettingsResolver::class)->preferredTranslationId($settings);
+
+        $readingPlan = app(ReadingPlanBootstrapper::class)->defaultNewTestamentPlan($user);
+
+        app(UserNotificationService::class)->syncForUser($user, $readingPlan);
 
         return [
             'settings' => [
@@ -41,8 +46,9 @@ class DashboardProps
                     ->count(),
                 'worshipJournalEntries' => WorshipJournalEntry::query()->whereBelongsTo($user)->count(),
             ],
-            'activeReadingPlan' => ($plan = app(ReadingPlanBootstrapper::class)->defaultNewTestamentPlan($user))
-                ? ReadingPlanResource::make($plan)->resolve()
+            'notifications' => app(UserNotificationService::class)->summaryForUser($user),
+            'activeReadingPlan' => $readingPlan
+                ? ReadingPlanResource::make($readingPlan)->resolve()
                 : null,
             'dailyVerse' => ($dailyVerse = app(DailyVerseResolver::class)->forDate(translationId: $translationId))
                 ? DailyVerseResource::make($dailyVerse)->resolve()
