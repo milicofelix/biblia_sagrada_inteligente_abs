@@ -195,6 +195,41 @@ class DoctrineContentSeeder extends Seeder
                             ],
                         ],
                     ],
+                    [
+                        'slug' => 'ordem-do-culto',
+                        'title' => 'Ordem do culto',
+                        'description' => 'Sequência comum do culto, hinos, orações, testemunhos, palavra e encerramento.',
+                        'questions' => [
+                            [
+                                'question' => 'Como costuma ser a sequência do culto na Congregação Cristã?',
+                                'short_answer' => 'Em muitas comuns congregações, o culto segue uma ordem reconhecível: hino instrumental inicial, abertura pelo ancião ou cooperador, pedido de hinos pela irmandade, primeira oração, testemunhos, mais um hino, busca e leitura da Palavra, exortação, segunda oração, hino final cantado, encerramento e hino instrumental de saída. Essa sequência expressa ordem, reverência e participação da irmandade, mas detalhes podem variar conforme orientação local.',
+                                'category' => 'Ordem do culto',
+                                'classification' => 'tradicao_denominacional',
+                                'references' => ['1 Coríntios 14:26', '1 Coríntios 14:33', '1 Coríntios 14:40'],
+                            ],
+                            [
+                                'question' => 'Qual é o propósito da primeira oração no culto?',
+                                'short_answer' => 'A primeira oração costuma ter caráter de súplica e busca da direção de Deus para o culto. Nela, a irmandade geralmente pede que Deus visite a igreja, console, atenda necessidades, prepare os corações e envie a Palavra ao servo que conduzirá a leitura e a exortação. Não deve ser entendida como fórmula obrigatória, mas como oração de dependência, reverência e comunhão.',
+                                'category' => 'Oração no culto',
+                                'classification' => 'tradicao_denominacional',
+                                'references' => ['1 Timóteo 2:1', 'Filipenses 4:6', 'Tiago 1:5'],
+                            ],
+                            [
+                                'question' => 'Qual é o propósito da segunda oração no culto?',
+                                'short_answer' => 'A segunda oração costuma ocorrer após a Palavra e tem forte sentido de gratidão, confirmação e entrega. Nela, a igreja agradece pela Palavra recebida, pede que Deus confirme o ensino nos corações, guarde a irmandade e conduza cada um em paz. Pode também incluir pedidos, mas o tom normalmente se aproxima mais de agradecimento, reverência e consagração do que da abertura do culto.',
+                                'category' => 'Oração no culto',
+                                'classification' => 'tradicao_denominacional',
+                                'references' => ['Colossenses 3:16-17', '1 Tessalonicenses 5:17-18', 'Judas 1:24-25'],
+                            ],
+                            [
+                                'question' => 'Por que há hino instrumental no início e no fim do culto?',
+                                'short_answer' => 'O hino instrumental inicial ajuda a preparar o ambiente de reverência antes da abertura formal do culto. O hino instrumental final costuma acompanhar a saída ou o encerramento prático, sem a mesma necessidade de participação cantada da igreja. Essa prática funciona como costume de ordem e solenidade, não como mandamento bíblico universal.',
+                                'category' => 'Etiqueta de culto',
+                                'classification' => 'costume_local',
+                                'references' => ['Salmos 150:3-6', '1 Coríntios 14:40'],
+                            ],
+                        ],
+                    ],
                 ],
             ],
             [
@@ -257,6 +292,16 @@ class DoctrineContentSeeder extends Seeder
                 'summary' => 'Compara papéis ministeriais e organização do culto quando há base validada.',
                 'positions' => [
                     $this->curatedComparisonPosition('Congregação Cristã', 'O ancião é apresentado como figura de cuidado espiritual, condução da palavra e responsabilidades ministeriais dentro da estrutura denominacional.', 'Tradição denominacional', ['1 Pedro 5:1-3', 'Atos 20:28']),
+                    $this->pendingComparisonPosition('Igreja Católica'),
+                    $this->pendingComparisonPosition('Assembleia de Deus'),
+                ],
+            ],
+            [
+                'slug' => 'ordem-do-culto',
+                'title' => 'Ordem do culto',
+                'summary' => 'Compara como a sequência litúrgica, hinos, orações, testemunhos e Palavra aparecem na base curada.',
+                'positions' => [
+                    $this->curatedComparisonPosition('Congregação Cristã', 'O culto costuma seguir uma ordem com hinos, primeira oração, testemunhos, Palavra, segunda oração, hino final e encerramento, expressando reverência, participação e organização comunitária.', 'Tradição denominacional e ordem de culto', ['1 Coríntios 14:26', '1 Coríntios 14:40']),
                     $this->pendingComparisonPosition('Igreja Católica'),
                     $this->pendingComparisonPosition('Assembleia de Deus'),
                 ],

@@ -37,8 +37,11 @@ class DoctrineGuideTest extends TestCase
                 ->where('denominations.0.topics.2.questions.0.classification', 'base_biblica')
                 ->where('denominations.0.topics.2.questions.0.reviewStatus', 'Revisão inicial')
                 ->where('denominations.0.topics.2.questions.0.sources.0.label', 'Referências bíblicas relacionadas')
-                ->has('comparisonTopics', 4)
+                ->where('denominations.0.topics.5.title', 'Ordem do culto')
+                ->where('denominations.0.topics.5.questions.1.question', 'Qual é o propósito da primeira oração no culto?')
+                ->has('comparisonTopics', 5)
                 ->where('comparisonTopics.0.title', 'Pedido de hinos')
+                ->where('comparisonTopics.4.title', 'Ordem do culto')
                 ->where('comparisonTopics.0.positions.0.status', 'Curado')
                 ->where('comparisonTopics.0.positions.1.status', 'Pendente')
                 ->has('featuredQuestions', 6));
@@ -73,6 +76,19 @@ class DoctrineGuideTest extends TestCase
             ->getJson('/doutrinas-costumes/perguntar?denomination=congregacao-crista&question=estacionamento')
             ->assertOk()
             ->assertJsonPath('answer.question', null);
+    }
+
+    public function test_user_can_ask_about_the_first_prayer_in_the_service(): void
+    {
+        $user = User::factory()->create();
+
+        $this
+            ->actingAs($user)
+            ->getJson('/doutrinas-costumes/perguntar?denomination=congregacao-crista&question=o%20que%20deve%20ter%20na%20primeira%20oracao')
+            ->assertOk()
+            ->assertJsonPath('answer.question.question', 'Qual é o propósito da primeira oração no culto?')
+            ->assertJsonPath('answer.question.category', 'Oração no culto')
+            ->assertJsonPath('answer.question.classification', 'tradicao_denominacional');
     }
 
     public function test_user_can_generate_ai_answer_from_curated_doctrine_context(): void
