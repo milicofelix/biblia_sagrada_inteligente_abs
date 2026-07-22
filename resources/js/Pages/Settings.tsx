@@ -44,23 +44,24 @@ export default function Settings({ stats, settings, translations }: SettingsProp
     }
 
     function navigate(label: string) {
+        const routes: Record<string, string> = {
+            Início: '/',
+            Bíblia: '/',
+            Estudos: '/',
+            'Planos de Leitura': '/planos-leitura',
+            'Diário de Cultos': '/diario-cultos',
+            Doutrinas: '/doutrinas-costumes',
+            Favoritos: '/favoritos',
+            Anotações: '/anotacoes',
+            Histórico: '/historico',
+            Configurações: '/configuracoes',
+        };
+
         if (label === 'Configurações') {
             return;
         }
 
-        if (label === 'Diário de Cultos') {
-            router.get('/diario-cultos');
-
-            return;
-        }
-
-        if (label === 'Doutrinas') {
-            router.get('/doutrinas-costumes');
-
-            return;
-        }
-
-        router.get('/');
+        router.get(routes[label] ?? '/');
     }
 
     return (

@@ -5,6 +5,10 @@ use App\Http\Controllers\Ai\ShowAnswerController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Bible\CompleteReadingPlanDayController;
+use App\Http\Controllers\Bible\FavoritesController;
+use App\Http\Controllers\Bible\HistoryController;
+use App\Http\Controllers\Bible\NotesController;
+use App\Http\Controllers\Bible\ReadingPlanController;
 use App\Http\Controllers\Bible\SearchController;
 use App\Http\Controllers\Bible\StoreStudyNoteController;
 use App\Http\Controllers\Bible\ToggleVerseFavoriteController;
@@ -49,6 +53,11 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/doutrinas-costumes', DoctrineGuideController::class)->name('doctrine-guide.index');
     Route::get('/doutrinas-costumes/perguntar', DoctrineQuestionController::class)->name('doctrine-guide.ask');
     Route::post('/doutrinas-costumes/ia', DoctrineAiAnswerController::class)->name('doctrine-guide.ai');
+
+    Route::get('/favoritos', FavoritesController::class)->name('favorites.index');
+    Route::get('/anotacoes', NotesController::class)->name('notes.index');
+    Route::get('/historico', HistoryController::class)->name('history.index');
+    Route::get('/planos-leitura', ReadingPlanController::class)->name('reading-plan.index');
 
     Route::get('/buscar', [SearchController::class, '__invoke'])
         ->name('bible.search');

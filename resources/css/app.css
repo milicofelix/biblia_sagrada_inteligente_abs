@@ -11,6 +11,333 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+@layer components {
+    .library-shell {
+        background:
+            linear-gradient(90deg, rgba(247, 239, 224, 0.96), rgba(255, 251, 244, 0.94)),
+            #f4ecdd;
+    }
+
+    .library-main {
+        min-width: 0;
+        padding: 2rem;
+    }
+
+    .library-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        width: min(100%, 1120px);
+        margin: 0 auto 1rem;
+    }
+
+    .library-header span,
+    .reading-plan-summary span,
+    .library-item-card > span,
+    .library-history-row span {
+        color: #8a6117;
+        font-size: 0.74rem;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .library-header h1 {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        margin: 0.25rem 0 0.35rem;
+        color: #302116;
+        font-family: Georgia, Cambria, 'Times New Roman', serif;
+        font-size: clamp(2rem, 4vw, 2.7rem);
+    }
+
+    .library-header p {
+        margin: 0;
+        max-width: 46rem;
+        color: #745b3c;
+        line-height: 1.6;
+    }
+
+    .library-search {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        width: min(100%, 1120px);
+        min-height: 3rem;
+        margin: 0 auto 1rem;
+        border: 1px solid rgba(168, 121, 39, 0.18);
+        border-radius: 0.55rem;
+        background: rgba(255, 253, 247, 0.86);
+        padding: 0 0.9rem;
+        color: #946319;
+        box-shadow: 0 14px 32px rgba(93, 59, 19, 0.06);
+    }
+
+    .library-search input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #2f2116;
+    }
+
+    .library-grid,
+    .library-list,
+    .reading-plan-detail {
+        width: min(100%, 1120px);
+        margin-inline: auto;
+    }
+
+    .library-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .library-list {
+        display: grid;
+        gap: 0.8rem;
+    }
+
+    .library-item-card,
+    .library-history-row,
+    .library-empty,
+    .reading-plan-summary,
+    .reading-days-grid button {
+        border: 1px solid rgba(168, 121, 39, 0.16);
+        border-radius: 0.55rem;
+        background: rgba(255, 253, 247, 0.88);
+        box-shadow: 0 14px 32px rgba(93, 59, 19, 0.07);
+    }
+
+    .library-item-card,
+    .reading-days-grid button {
+        display: grid;
+        align-content: start;
+        min-height: 12rem;
+        padding: 1rem;
+        text-align: left;
+    }
+
+    .library-item-card h2,
+    .library-history-row h2,
+    .reading-plan-summary h2,
+    .reading-days-grid h3,
+    .library-empty h2 {
+        margin: 0.35rem 0 0;
+        color: #2f2116;
+        font-family: Georgia, Cambria, 'Times New Roman', serif;
+    }
+
+    .library-item-card p,
+    .library-history-row p,
+    .reading-plan-summary p,
+    .reading-days-grid p,
+    .library-empty p {
+        margin: 0.6rem 0 0;
+        color: #6f5537;
+        line-height: 1.65;
+    }
+
+    .library-item-card p {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 5;
+    }
+
+    .library-item-card small,
+    .reading-plan-summary small,
+    .reading-days-grid small {
+        margin-top: 0.8rem;
+        color: #8f7659;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .library-history-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem;
+        text-align: left;
+    }
+
+    .library-history-row strong {
+        flex: 0 0 auto;
+        border-radius: 999px;
+        background: rgba(47, 93, 58, 0.11);
+        padding: 0.4rem 0.7rem;
+        color: #2f5d3a;
+        font-size: 0.78rem;
+    }
+
+    .library-empty {
+        display: grid;
+        place-items: center;
+        width: min(100%, 1120px);
+        min-height: 18rem;
+        margin-inline: auto;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .library-empty svg {
+        color: #a87927;
+    }
+
+    .library-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin: 1.25rem auto 0;
+        color: #745b3c;
+        font-weight: 800;
+    }
+
+    .library-pagination button {
+        min-height: 2.4rem;
+        border: 1px solid rgba(168, 121, 39, 0.22);
+        border-radius: 0.45rem;
+        background: #fffdf7;
+        padding: 0 0.9rem;
+        color: #5d3b13;
+        font-weight: 900;
+    }
+
+    .library-pagination button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+    }
+
+    .reading-plan-detail {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .reading-plan-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.75rem 1rem;
+        padding: 1.2rem;
+    }
+
+    .reading-plan-summary strong {
+        color: #2f5d3a;
+        font-size: 2.2rem;
+        font-weight: 900;
+    }
+
+    .reading-plan-summary .progress-track,
+    .reading-plan-summary small {
+        grid-column: 1 / -1;
+    }
+
+    .reading-days-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .reading-days-grid button {
+        min-height: 10rem;
+        transition:
+            border-color 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .reading-days-grid button:hover {
+        border-color: rgba(47, 93, 58, 0.38);
+        transform: translateY(-1px);
+    }
+
+    .reading-days-grid button.completed {
+        border-color: rgba(47, 93, 58, 0.22);
+        background: rgba(241, 248, 240, 0.92);
+    }
+
+    .reading-days-grid small {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: #2f5d3a;
+    }
+
+    .settings-shell.theme-night.library-shell {
+        background: #101614;
+    }
+
+    .settings-shell.theme-night .library-header h1,
+    .settings-shell.theme-night .library-item-card h2,
+    .settings-shell.theme-night .library-history-row h2,
+    .settings-shell.theme-night .reading-plan-summary h2,
+    .settings-shell.theme-night .reading-days-grid h3,
+    .settings-shell.theme-night .library-empty h2 {
+        color: #f2e8d5;
+    }
+
+    .settings-shell.theme-night .library-header p,
+    .settings-shell.theme-night .library-item-card p,
+    .settings-shell.theme-night .library-history-row p,
+    .settings-shell.theme-night .reading-plan-summary p,
+    .settings-shell.theme-night .reading-days-grid p,
+    .settings-shell.theme-night .library-empty p {
+        color: #b8aa91;
+    }
+
+    .settings-shell.theme-night .library-search,
+    .settings-shell.theme-night .library-item-card,
+    .settings-shell.theme-night .library-history-row,
+    .settings-shell.theme-night .library-empty,
+    .settings-shell.theme-night .reading-plan-summary,
+    .settings-shell.theme-night .reading-days-grid button {
+        border-color: rgba(221, 192, 139, 0.15);
+        background: rgba(31, 39, 35, 0.92);
+        box-shadow: none;
+    }
+
+    .settings-shell.theme-night .library-search input {
+        color: #f2e8d5;
+    }
+
+    @media (max-width: 1100px) {
+        .library-grid,
+        .reading-days-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 720px) {
+        .library-main {
+            padding: 1rem;
+        }
+
+        .library-header,
+        .library-history-row,
+        .reading-plan-summary {
+            align-items: stretch;
+            flex-direction: column;
+            grid-template-columns: 1fr;
+        }
+
+        .library-header {
+            display: grid;
+        }
+
+        .library-grid,
+        .reading-days-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .library-pagination {
+            flex-wrap: wrap;
+        }
+    }
+}
+
 @layer base {
     * {
         box-sizing: border-box;

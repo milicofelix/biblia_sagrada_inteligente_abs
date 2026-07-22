@@ -65,23 +65,24 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
     }, [query, selectedDenomination]);
 
     function navigate(label: string) {
+        const routes: Record<string, string> = {
+            Início: '/',
+            Bíblia: '/',
+            Estudos: '/',
+            'Planos de Leitura': '/planos-leitura',
+            'Diário de Cultos': '/diario-cultos',
+            Doutrinas: '/doutrinas-costumes',
+            Favoritos: '/favoritos',
+            Anotações: '/anotacoes',
+            Histórico: '/historico',
+            Configurações: '/configuracoes',
+        };
+
         if (label === 'Doutrinas') {
             return;
         }
 
-        if (label === 'Diário de Cultos') {
-            router.get('/diario-cultos');
-
-            return;
-        }
-
-        if (label === 'Configurações') {
-            router.get('/configuracoes');
-
-            return;
-        }
-
-        router.get('/');
+        router.get(routes[label] ?? '/');
     }
 
     function selectDenomination(slug: string) {

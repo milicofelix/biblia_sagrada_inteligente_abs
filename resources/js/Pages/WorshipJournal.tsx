@@ -318,23 +318,24 @@ export default function WorshipJournal({ stats, settings = {}, entries }: Worshi
     }
 
     function navigate(label: string) {
+        const routes: Record<string, string> = {
+            Início: '/',
+            Bíblia: '/',
+            Estudos: '/',
+            'Planos de Leitura': '/planos-leitura',
+            'Diário de Cultos': '/diario-cultos',
+            Doutrinas: '/doutrinas-costumes',
+            Favoritos: '/favoritos',
+            Anotações: '/anotacoes',
+            Histórico: '/historico',
+            Configurações: '/configuracoes',
+        };
+
         if (label === 'Diário de Cultos') {
             return;
         }
 
-        if (label === 'Configurações') {
-            router.get('/configuracoes');
-
-            return;
-        }
-
-        if (label === 'Doutrinas') {
-            router.get('/doutrinas-costumes');
-
-            return;
-        }
-
-        router.get('/');
+        router.get(routes[label] ?? '/');
     }
 
     return (

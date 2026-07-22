@@ -86,6 +86,7 @@ export type ReadingPlan = {
     completedDays: number;
     progressPercent: number;
     currentDay?: ReadingPlanDay | null;
+    days?: ReadingPlanDay[];
 };
 
 export type StudyNote = {
@@ -147,6 +148,20 @@ export type DashboardProps = {
     auth?: {
         user: AuthUser;
     };
+};
+
+export type PaginationMeta = {
+    currentPage: number;
+    lastPage: number;
+    perPage: number;
+    total: number;
+    nextPageUrl?: string | null;
+    previousPageUrl?: string | null;
+};
+
+export type PaginatedData<T> = {
+    data: T[];
+    meta: PaginationMeta;
 };
 
 export type DashboardSettings = {

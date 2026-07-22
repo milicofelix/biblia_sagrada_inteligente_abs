@@ -31,6 +31,15 @@ class ReadingPlanResource extends JsonResource
                 'reference' => $currentDay->reference,
                 'completedAt' => $currentDay->completed_at?->toISOString(),
             ] : null,
+            'days' => $days
+                ->map(fn ($day): array => [
+                    'id' => $day->id,
+                    'dayNumber' => $day->day_number,
+                    'title' => $day->title,
+                    'reference' => $day->reference,
+                    'completedAt' => $day->completed_at?->toISOString(),
+                ])
+                ->all(),
         ];
     }
 }

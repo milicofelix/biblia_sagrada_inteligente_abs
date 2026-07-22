@@ -302,12 +302,12 @@ export default function Dashboard({
                 setActiveTab('Estudos');
                 scrollToPanel('ai-study-card');
             },
-            'Planos de Leitura': () => scrollToPanel('reading-plan-card'),
+            'Planos de Leitura': () => window.location.assign('/planos-leitura'),
             'Diário de Cultos': () => window.location.assign('/diario-cultos'),
             Doutrinas: () => window.location.assign('/doutrinas-costumes'),
-            Favoritos: () => scrollToPanel('favorites-card'),
-            Anotações: () => scrollToPanel('notes-card'),
-            Histórico: () => scrollToPanel('history-card'),
+            Favoritos: () => window.location.assign('/favoritos'),
+            Anotações: () => window.location.assign('/anotacoes'),
+            Histórico: () => window.location.assign('/historico'),
             Configurações: () => window.location.assign('/configuracoes'),
         };
 
