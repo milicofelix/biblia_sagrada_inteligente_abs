@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Database\Seeders\Doctrine\DoctrineContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -11,6 +12,13 @@ use Tests\TestCase;
 class DoctrineGuideTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(DoctrineContentSeeder::class);
+    }
 
     public function test_user_can_open_doctrine_and_customs_guide(): void
     {
