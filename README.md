@@ -87,6 +87,8 @@ docker compose exec -T vite npm run build
 docker compose exec -T app composer test
 ```
 
+As evidencias da ultima rodada oficial ficam registradas em [docs/validations.md](docs/validations.md).
+
 Validacoes parciais usadas durante desenvolvimento podem ser feitas com filtros, por exemplo:
 
 ```bash
