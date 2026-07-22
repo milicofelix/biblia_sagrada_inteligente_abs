@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { AuthShell } from '../AuthShell';
 
 describe('AuthShell', () => {
-    it('apresenta a identidade da Biblia Inteligente e o conteudo da autenticacao', () => {
+    it('apresenta a identidade da Bíblia Inteligente e o conteúdo da autenticação', () => {
         render(
             <AuthShell
                 title="Bem-vindo de volta"
@@ -18,7 +18,7 @@ describe('AuthShell', () => {
             </AuthShell>,
         );
 
-        expect(screen.getByText('BIBLIA')).toBeInTheDocument();
+        expect(screen.getByText('BÍBLIA')).toBeInTheDocument();
         expect(screen.getByText('"O Senhor e o meu pastor, nada me faltara."')).toBeInTheDocument();
         expect(screen.getByText('Salmos 23:1 · JFA')).toBeInTheDocument();
         expect(screen.getByRole('heading', { name: 'Bem-vindo de volta' })).toBeInTheDocument();
