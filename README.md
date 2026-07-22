@@ -1,58 +1,192 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Biblia ABS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Biblia ABS e uma aplicacao Laravel + React/Inertia para leitura, estudo e curadoria biblica assistida por IA. O projeto usa Docker como fluxo padrao de execucao local, MySQL externo/compartilhado como banco principal, Redis para filas/cache, Vite para frontend e OpenAI para recursos de agentes.
 
-## About Laravel
+## Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Backend: Laravel 13, PHP 8.3
+- Frontend: React, Inertia, Vite, TypeScript
+- Banco: MySQL
+- Fila/cache: Redis
+- IA: OpenAI Responses API
+- Testes backend: PHPUnit via Laravel
+- Testes frontend: Vitest + Testing Library
+- Containerizacao: Docker Compose
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Modulos atuais
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Autenticacao: login, cadastro e logout.
+- Dashboard biblico: busca de passagens, leitura, favoritos, notas, historico e plano de leitura.
+- Agentes IA: respostas com agentes de teologia, conexoes biblicas, aplicacao pratica, cronologia e estudos.
+- Diario de Cultos: registro de cultos com data, passagem, anotacoes e estudo gerado por IA.
+- Doutrinas: guia denominacional, comparacoes, assistente de duvidas e curadoria de perguntas.
+- Notificacoes: central de notificacoes por usuario e lembretes de leitura.
+- Configuracoes: traducao padrao, passagem inicial, tema e lembretes.
 
-## Learning Laravel
+## Docker local
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Servicos principais em `docker-compose.yml`:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Servico | Container | Uso | Porta |
+| --- | --- | --- | --- |
+| `app` | `biblia_abs_app` | PHP/Laravel | interna `9000` |
+| `nginx` | `biblia_abs_nginx` | HTTP local | `8086:80` |
+| `redis` | `biblia_abs_redis` | Redis | `6380:6379` |
+| `queue` | `biblia_abs_queue` | `php artisan queue:work` | interna |
+| `vite` | `biblia_abs_vite` | Vite dev server | `5176:5173` |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+O banco MySQL e consumido como servico externo/compartilhado. A rede Docker esperada e `shared_net`, referenciada como rede externa `biblia_abs`.
 
-## Agentic Development
+Reverb esta previsto no compose, mas permanece comentado/opcional.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Execucao local
+
+Suba os containers:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+docker compose up -d
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Verifique os servicos:
 
-## Contributing
+```bash
+docker compose ps
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Acesse a aplicacao:
 
-## Code of Conduct
+```text
+http://localhost:8086
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+O Vite fica exposto em:
 
-## Security Vulnerabilities
+```text
+http://localhost:5176
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Fluxo oficial de validacao e build
 
-## License
+Antes de fechar uma mudanca, use estes comandos como fluxo principal:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+docker compose ps
+npm run typecheck
+npm run test:frontend
+npm run build
+composer test
+```
+
+Quando o ambiente local do host nao tiver PHP 8.3 ou Node/npm no `PATH`, rode os equivalentes dentro dos containers:
+
+```bash
+docker compose ps
+docker compose exec -T vite npm run typecheck
+docker compose exec -T vite npm run test:frontend
+docker compose exec -T vite npm run build
+docker compose exec -T app composer test
+```
+
+Validacoes parciais usadas durante desenvolvimento podem ser feitas com filtros, por exemplo:
+
+```bash
+docker compose exec -T app php artisan test --filter=DoctrineGuideTest
+docker compose exec -T vite npm run test:frontend -- DoctrineGuide
+```
+
+Esses filtros ajudam no ciclo curto, mas nao substituem o fluxo oficial acima antes de fechar uma entrega.
+
+## Verificacoes complementares
+
+Inspecao de rotas:
+
+```bash
+docker compose exec -T app php artisan route:list
+```
+
+Formatacao PHP:
+
+```bash
+docker compose exec -T app ./vendor/bin/pint --dirty
+```
+
+Antes de producao, tambem pode ser util executar:
+
+```bash
+docker compose exec -T app composer audit
+docker compose exec -T app php artisan route:cache
+docker compose exec -T app php artisan route:clear
+```
+
+## Scripts npm detectados
+
+Scripts em `package.json`:
+
+| Script | Comando |
+| --- | --- |
+| `npm run build` | `vite build` |
+| `npm run dev` | `vite` |
+| `npm run test:frontend` | `vitest run` |
+| `npm run typecheck` | `tsc --noEmit` |
+
+## Scripts Composer detectados
+
+Scripts em `composer.json`:
+
+| Script | Uso |
+| --- | --- |
+| `composer setup` | Bootstrap completo do projeto |
+| `composer dev` | Servidor, fila, logs e Vite via concurrently |
+| `composer test` | Limpa config e roda `php artisan test` |
+| `composer post-autoload-dump` | Ciclo de vida Composer |
+| `composer post-update-cmd` | Ciclo de vida Composer |
+| `composer post-root-package-install` | Ciclo de vida Composer |
+| `composer post-create-project-cmd` | Ciclo de vida Composer |
+| `composer pre-package-uninstall` | Ciclo de vida Composer |
+
+Os scripts de ciclo de vida Composer sao registrados aqui como scripts detectados. Eles nao fazem parte da validacao manual rotineira, a menos que uma tarefa especifica exija esse comportamento.
+
+## Banco, migrations e seeds
+
+Rodar migrations:
+
+```bash
+docker compose exec -T app php artisan migrate
+```
+
+Popular catalogo biblico:
+
+```bash
+docker compose exec -T app php artisan db:seed --class=Database\\Seeders\\Bible\\BibleCatalogSeeder
+```
+
+Popular conteudo curado de Doutrinas:
+
+```bash
+docker compose exec -T app php artisan db:seed --class=Database\\Seeders\\Doctrine\\DoctrineContentSeeder
+```
+
+Importar Biblia de fixture/local:
+
+```bash
+docker compose exec -T app php artisan bible:import tests/Fixtures/bible/sample-translation.json
+```
+
+## Observacoes de operacao
+
+- O worker de fila roda no servico `queue`.
+- Recursos de IA dependem de `OPENAI_API_KEY` configurada no `.env`.
+- O projeto exige PHP 8.3; executar `php artisan` direto no host com PHP 8.2 pode falhar.
+- O build do Vite gera arquivos em `public/build`. Em desenvolvimento, esses artefatos devem ser revisados antes de entrar em commit.
+
+## Rollback de mudancas
+
+Para mudancas de codigo, reverta o commit ou branch correspondente.
+
+Para migrations, use rollback apenas quando o impacto estiver claro:
+
+```bash
+docker compose exec -T app php artisan migrate:rollback
+```
+
+Nao recrie volumes, redes ou containers criticos sem plano de rollback e confirmacao manual.
