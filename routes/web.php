@@ -13,6 +13,7 @@ use App\Http\Controllers\Bible\SearchController;
 use App\Http\Controllers\Bible\StoreStudyNoteController;
 use App\Http\Controllers\Bible\ToggleVerseFavoriteController;
 use App\Http\Controllers\DoctrineAiAnswerController;
+use App\Http\Controllers\DoctrineCurationController;
 use App\Http\Controllers\DoctrineGuideController;
 use App\Http\Controllers\DoctrineQuestionController;
 use App\Http\Controllers\NotificationsController;
@@ -55,6 +56,9 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/diario-cultos/{entry}', [WorshipJournalController::class, 'destroy'])->name('worship-journal.destroy');
 
     Route::get('/doutrinas-costumes', DoctrineGuideController::class)->name('doctrine-guide.index');
+    Route::get('/doutrinas-costumes/curadoria', [DoctrineCurationController::class, 'index'])->name('doctrine-curation.index');
+    Route::post('/doutrinas-costumes/curadoria/perguntas', [DoctrineCurationController::class, 'store'])->name('doctrine-curation.questions.store');
+    Route::patch('/doutrinas-costumes/curadoria/perguntas/{question}', [DoctrineCurationController::class, 'update'])->name('doctrine-curation.questions.update');
     Route::get('/doutrinas-costumes/perguntar', DoctrineQuestionController::class)->name('doctrine-guide.ask');
     Route::post('/doutrinas-costumes/ia', DoctrineAiAnswerController::class)->name('doctrine-guide.ai');
 

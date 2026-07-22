@@ -2001,6 +2001,199 @@
         color: #b8aa91;
     }
 
+    .doctrine-curation-header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.65rem;
+    }
+
+    .doctrine-curation-feedback {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        width: min(100%, 1120px);
+        margin: 0 auto 1rem;
+        border: 1px solid rgba(47, 93, 58, 0.16);
+        border-radius: 0.55rem;
+        background: rgba(241, 248, 240, 0.9);
+        color: #2f5d3a;
+        padding: 0.75rem 0.9rem;
+        font-weight: 800;
+    }
+
+    .doctrine-curation-grid {
+        display: grid;
+        grid-template-columns: minmax(17rem, 0.34fr) minmax(0, 1fr);
+        gap: 1rem;
+        width: min(100%, 1120px);
+        margin-inline: auto;
+    }
+
+    .doctrine-curation-list,
+    .doctrine-curation-form {
+        border: 1px solid rgba(168, 121, 39, 0.16);
+        border-radius: 0.65rem;
+        background: rgba(255, 253, 247, 0.88);
+        box-shadow: 0 14px 32px rgba(93, 59, 19, 0.07);
+        padding: 1rem;
+    }
+
+    .doctrine-curation-selectors,
+    .doctrine-curation-form {
+        display: grid;
+        gap: 0.9rem;
+    }
+
+    .doctrine-curation-selectors label,
+    .doctrine-curation-form label {
+        display: grid;
+        gap: 0.45rem;
+    }
+
+    .doctrine-curation-selectors span,
+    .doctrine-curation-form label span,
+    .doctrine-curation-form header span {
+        color: #8a6117;
+        font-size: 0.74rem;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .doctrine-curation-selectors select,
+    .doctrine-curation-form input,
+    .doctrine-curation-form select,
+    .doctrine-curation-form textarea {
+        width: 100%;
+        border: 1px solid rgba(168, 121, 39, 0.24);
+        border-radius: 0.45rem;
+        background: rgba(255, 255, 255, 0.82);
+        color: #2f2116;
+        outline: 0;
+        padding: 0.72rem 0.8rem;
+    }
+
+    .doctrine-curation-form textarea {
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    .doctrine-curation-create,
+    .doctrine-curation-form footer button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 2.55rem;
+        border: 0;
+        border-radius: 0.45rem;
+        background: #2f5d3a;
+        color: #f7fff8;
+        padding: 0 0.9rem;
+        font-weight: 900;
+    }
+
+    .doctrine-curation-create {
+        width: 100%;
+        margin-top: 0.9rem;
+    }
+
+    .doctrine-curation-question-list {
+        display: grid;
+        gap: 0.55rem;
+        margin-top: 0.9rem;
+        max-height: 42rem;
+        overflow: auto;
+        padding-right: 0.25rem;
+    }
+
+    .doctrine-curation-question-list button {
+        display: grid;
+        gap: 0.25rem;
+        border: 1px solid rgba(168, 121, 39, 0.15);
+        border-radius: 0.5rem;
+        background: rgba(255, 255, 255, 0.62);
+        color: #2f2116;
+        padding: 0.75rem;
+        text-align: left;
+    }
+
+    .doctrine-curation-question-list button.selected {
+        border-color: rgba(47, 93, 58, 0.35);
+        background: rgba(241, 248, 240, 0.92);
+    }
+
+    .doctrine-curation-question-list span,
+    .doctrine-curation-question-list small {
+        color: #8a6117;
+        font-size: 0.72rem;
+        font-weight: 800;
+    }
+
+    .doctrine-curation-question-list strong {
+        color: #2f2116;
+        line-height: 1.45;
+    }
+
+    .doctrine-curation-form h2 {
+        margin: 0.25rem 0 0;
+        color: #2f2116;
+        font-family: Georgia, Cambria, 'Times New Roman', serif;
+        font-size: 1.6rem;
+    }
+
+    .doctrine-curation-two-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.9rem;
+    }
+
+    .doctrine-curation-form small {
+        color: #a33b2b;
+        font-size: 0.78rem;
+        font-weight: 700;
+    }
+
+    .doctrine-curation-form footer {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .settings-shell.theme-night .doctrine-curation-list,
+    .settings-shell.theme-night .doctrine-curation-form,
+    .settings-shell.theme-night .doctrine-curation-question-list button {
+        border-color: rgba(221, 192, 139, 0.15);
+        background: rgba(31, 39, 35, 0.92);
+        box-shadow: none;
+    }
+
+    .settings-shell.theme-night .doctrine-curation-form h2,
+    .settings-shell.theme-night .doctrine-curation-question-list strong {
+        color: #f2e8d5;
+    }
+
+    .settings-shell.theme-night .doctrine-curation-selectors select,
+    .settings-shell.theme-night .doctrine-curation-form input,
+    .settings-shell.theme-night .doctrine-curation-form select,
+    .settings-shell.theme-night .doctrine-curation-form textarea {
+        border-color: rgba(221, 192, 139, 0.15);
+        background: rgba(14, 19, 17, 0.7);
+        color: #f2e8d5;
+    }
+
+    @media (max-width: 900px) {
+        .doctrine-curation-grid,
+        .doctrine-curation-two-cols {
+            grid-template-columns: 1fr;
+        }
+
+        .doctrine-curation-header-actions,
+        .doctrine-curation-header-actions button,
+        .doctrine-curation-form footer button {
+            width: 100%;
+        }
+    }
+
     .settings-shell.theme-night .doctrine-review-line {
         background: rgba(136, 176, 118, 0.14);
         color: #d9efc7;

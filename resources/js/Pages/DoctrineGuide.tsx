@@ -1,5 +1,5 @@
 import { Head, router, usePage } from '@inertiajs/react';
-import { BookOpen, Search } from 'lucide-react';
+import { BookOpen, PenLine, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 import { DashboardSidebar } from '../Components/Dashboard/Sidebar';
@@ -188,10 +188,16 @@ export default function DoctrineGuide({ stats, settings = {}, denominations, fea
                             <h1>Doutrinas e Costumes</h1>
                             <p>{shared.auth?.user?.name ?? 'Leitor'}, entenda práticas da igreja com respeito, contexto e referências.</p>
                         </div>
-                        <button type="button" className="settings-back" onClick={() => router.get('/')}>
-                            <BookOpen className="h-4 w-4" />
-                            Voltar para a Bíblia
-                        </button>
+                        <div className="doctrine-curation-header-actions">
+                            <button type="button" className="settings-back" onClick={() => router.get('/doutrinas-costumes/curadoria')}>
+                                <PenLine className="h-4 w-4" />
+                                Curadoria
+                            </button>
+                            <button type="button" className="settings-back" onClick={() => router.get('/')}>
+                                <BookOpen className="h-4 w-4" />
+                                Voltar para a Bíblia
+                            </button>
+                        </div>
                     </header>
 
                     <DenominationSelector
